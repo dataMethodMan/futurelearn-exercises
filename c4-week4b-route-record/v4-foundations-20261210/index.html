@@ -1,0 +1,447 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Explain an existing subscription change</title><style>:root{font-family:Arial,sans-serif;color:#183247;background:#f3f5f7;font-size:17px;line-height:1.55}*{box-sizing:border-box}body{margin:0}header,.resources{padding:20px max(20px,calc((100vw - 1450px)/2));background:#fff;border-bottom:1px solid #ccd5df}header{display:flex;align-items:center;justify-content:space-between;gap:18px}h1{font-size:1.6rem;line-height:1.2;margin:0}h2{font-size:1.3rem;line-height:1.3;margin:0 0 18px}h3{font-size:1.06rem;line-height:1.35}button,input,select,textarea{font:inherit}button{min-height:44px;border:2px solid #285b80;border-radius:7px;padding:9px 14px;background:#fff;color:#183247;cursor:pointer}button:hover:not(:disabled){background:#eaf1f7}button:disabled{opacity:.48;cursor:default}button.primary,#complete-practice{background:#203d56;color:white}.tools,.actions,.navigation{display:flex;gap:12px;flex-wrap:wrap}.resources{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.94rem}.resources p{flex:1;min-width:220px;margin:0}a{color:#185981}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #bb6c00;outline-offset:3px}.skip{position:absolute;left:-10000px}.skip:focus{left:20px;top:20px;z-index:20;background:white;padding:12px}#interactive{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:20px;max-width:1500px;padding:24px;margin:auto}.stages{display:flex;flex-direction:column;gap:10px}.stages button{text-align:left}.stages button[aria-current=step]{background:#203d56;color:white}main,aside{min-width:0;background:white;border:1px solid #d5dde5;border-radius:10px;padding:24px}aside{font-size:.9rem;align-self:start}.guide ol{padding-left:24px}.guide li{margin-bottom:8px}.cases{display:grid;grid-template-columns:1fr 1fr;gap:16px}.case{border:1px solid #ccd7e1;border-radius:8px;padding:18px;background:#fafbfd}.case h3{margin-top:0}.case ul{padding-left:20px}.case li{margin-bottom:12px}.cloud{background:#edf3f8;padding:12px;border-left:3px solid #3d6888}.ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.rating{padding:14px;background:#fff7e6;border:1px solid #e3d8bb;border-radius:6px}.rating label{font-weight:bold;display:block;margin-bottom:10px}select{width:100%;min-height:46px;border:1px solid #708597;border-radius:4px;background:white}.fb{border-left:3px solid #7d9bb3;padding-left:12px;font-size:.95rem;overflow-wrap:anywhere}.fb:empty{display:none}fieldset{border:1px solid #b9cad7;border-radius:7px;padding:18px;margin:24px 0}legend{font-weight:bold;padding:0 7px}.pick{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #c9d5df;border-radius:6px;margin:10px 0;min-height:46px}.pick input{flex:none;width:20px;height:20px;margin-top:3px}fieldset:disabled{opacity:.65}.totals{display:flex;gap:12px;flex-wrap:wrap}.totals div{border:1px solid #b9cddd;background:#edf3f9;border-radius:7px;padding:14px;flex:1;min-width:140px}.totals dt{font-size:.9rem}.totals dd{font-size:1.5rem;font-weight:bold;margin:0}blockquote{margin:16px 0;background:#fff5dd;border-left:4px solid #a76b19;padding:18px}.field{display:block;font-weight:bold;margin:22px 0 8px}textarea{width:100%;min-height:145px;padding:12px;line-height:1.5;border:1px solid #718899;border-radius:6px;resize:vertical}.navigation{justify-content:space-between;border-top:1px solid #d2dde5;margin-top:28px;padding-top:20px}details{margin:18px 0}summary{cursor:pointer;font-weight:bold;min-height:44px;padding:10px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lockmsg:empty{display:none}#completion-status{font-weight:bold}@media(max-width:1150px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2}.ratings{grid-template-columns:1fr 1fr}.cases{grid-template-columns:1fr}}@media(max-width:700px){header{align-items:flex-start;flex-direction:column}#interactive{display:block;padding:12px}.stages{margin-bottom:16px}.stages button{width:100%}main,aside{padding:18px}.ratings{grid-template-columns:1fr}aside{margin-top:18px}.resources{padding:16px}.case{padding:14px}h1{font-size:1.4rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.record{padding:14px;background:#f1f4f7;border-left:3px solid #627b91;margin:12px 0}.record dt{font-weight:bold}.record dd{margin:0 0 14px}.transcript p{margin:12px 0}.verdict{padding:12px;border-left:5px solid;border-radius:4px}.wrong{background:#fff0f0;color:#7c1520;border-color:#a82737}.pending{background:#fff5d6;color:#674600;border-color:#956600}.correct{background:#e9f5ed;color:#185b32;border-color:#287342}.writing-evidence{font-size:.94rem}.saved-warning{border-left:4px solid #956600;padding:12px}.method-list{padding-left:22px}fieldset{min-width:0}.pick{overflow-wrap:anywhere}.transcript{max-width:78ch}
+
+header{background:#17364b;color:white}header p{color:#d8e6ee;margin-bottom:0}.resources{background:#fffaf0}#interactive{grid-template-columns:190px minmax(0,1fr) 430px}.file-tabs{display:flex;flex-wrap:wrap;gap:6px}.file-tab{font-size:.82rem;padding:8px;min-height:44px;border-radius:8px 8px 0 0}.file-0{background:#e2eee8}.file-1{background:#dce7f1}.file-2{background:#f0dfc4}.file-3{background:#eadff0}.file-tab[aria-selected=true]{border-bottom:5px solid #17364b;font-weight:bold}.file-sheet{border:1px solid #9aafba;background:#fffdf6;padding:18px;margin-top:8px}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.wrong{background:#fff0ee;border-left:5px solid #a62c28;color:#7a1d1b;padding:12px}.correct{background:#edf7ef;border-left:5px solid #287747;color:#164e2d;padding:12px}.pending{color:#765000}.worked{border:1px solid #b39c67;padding:10px 16px;background:#fff9e8}footer{max-width:1450px;margin:auto;padding:20px;font-size:.86rem}fieldset{min-width:0}legend{max-width:100%}#interactive main{overflow-wrap:anywhere}@media(max-width:1250px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2}}@media(max-width:700px){header{display:block}#interactive{display:block;padding:12px}.stages{display:flex;flex-direction:row;overflow-x:auto;margin-bottom:14px}.stages button{min-width:145px}main,aside{padding:16px;margin-bottom:16px}.file-tabs{gap:4px}aside{font-size:1rem}}
+
+header{background:#17364b;color:white}header p{color:#d8e6ee}#interactive{grid-template-columns:190px minmax(0,1fr) 430px}.file-tabs{display:flex;flex-wrap:wrap;gap:6px}.file-tab{font-size:.82rem;padding:8px;min-height:44px}.file-tab[aria-selected=true]{border-bottom:5px solid #17364b;font-weight:bold}.file-sheet{border:1px solid #9aafba;background:#fffdf6;padding:18px;margin-top:8px}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.wrong{background:#fff0ee;border-left:5px solid #a62c28;color:#7a1d1b;padding:12px}.correct{background:#edf7ef;border-left:5px solid #287747;color:#164e2d;padding:12px}.pending{color:#765000}.worked{border:1px solid #b39c67;padding:10px 16px;background:#fff9e8}fieldset{min-width:0}legend{max-width:100%}#interactive main{overflow-wrap:anywhere}textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.55}.navigation{display:flex;gap:10px;margin-top:20px}@media(max-width:1250px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2}}@media(max-width:700px){#interactive{display:block;padding:12px}.stages{display:flex;flex-direction:row;overflow-x:auto;margin-bottom:14px}.stages button{min-width:145px}main,aside{padding:16px;margin-bottom:16px}}
+
+/* On-screen assignment desk. Colour is always paired with a label or tick. */
+:root{color:#102f45;background:#e4edf3;font-family:Arial,sans-serif;font-size:17px;line-height:1.55}
+body{background:linear-gradient(180deg,#d9e8ef,#edf3f7 640px)}
+header{background:#102f45;border-bottom:5px solid #17ac99;padding-top:24px;padding-bottom:24px}
+header p{color:#e1f3f5}h1{font-size:1.65rem;max-width:900px}h2{color:#102f45}
+button{border-color:#325c76;border-radius:10px;font-weight:600;transition:background .12s,border-color .12s;min-height:46px}
+button.primary,#complete-practice,.navigation button:last-child:not(:disabled){background:#006b61;border-color:#006b61;color:#fff}
+button:hover:not(:disabled){background:#dceef1}button.primary:hover:not(:disabled),#complete-practice:hover:not(:disabled),.navigation button:last-child:hover:not(:disabled){background:#00534b}
+button:disabled{opacity:1;color:#586b79;border-color:#aabdc8;background:#edf2f5}
+.resources{background:#fff;border-bottom:1px solid #aebfcb;gap:12px}.resources p{font-weight:600}.resources a{padding:8px 0}
+#interactive{grid-template-columns:205px minmax(0,1fr) 370px;gap:22px;max-width:1580px;padding:26px 22px}
+main,aside{border:1px solid #b1c6d1;border-radius:16px;box-shadow:0 6px 16px #163a4e0b;padding:24px}
+main{border-top:5px solid #00796d}aside{border-top:5px solid #315d92;position:sticky;top:16px;font-size:.94rem}
+.stages{gap:12px}.stages button{padding:14px 12px;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;background:#fff;border-width:2px}
+.stage-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#dfebf1;font-size:.9rem}
+.stage-label small{display:block;font-size:.73rem;font-weight:400;margin-top:3px;line-height:1.3}
+.stages .done{background:#ddf3e7;border-color:#21834f;color:#124a2d}.done .stage-mark{background:#177747;color:#fff}
+.stages button[aria-current=step]{background:#102f45;border-color:#102f45;color:white;box-shadow:0 0 0 3px #a5dcd5}
+.stages button[aria-current=step] .stage-mark{background:#007e72;color:#fff}.stages button:disabled{background:#e8eff3;color:#526677;border-color:#afc2ce}
+.meter{max-width:1536px;margin:20px auto 0;padding:0 22px;display:flex;align-items:center;gap:16px;font-size:.92rem;font-weight:600}.meter progress{accent-color:#00796d;flex:1;height:14px;max-width:700px}
+.eyebrow{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:#006b61;margin:0 0 8px}
+.intro-lead{font-size:1.1rem}.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.journey article{padding:14px;background:#e8f4f3;border:1px solid #8fc5be;border-radius:10px}.journey b{display:block;color:#00584f}.journey p{margin:8px 0 0;font-size:.88rem}
+.file-tabs{gap:5px}.file-tab{font-weight:600;padding:9px 10px}.file-0{background:#d0ede2;border-color:#397e65}.file-1{background:#d7e5ff;border-color:#456fab}.file-2{background:#ffe5aa;border-color:#947021}.file-3{background:#e9dcff;border-color:#7954a6}
+.file-tab[aria-selected=true]{background:#102f45;border-color:#102f45;color:#fff;border-bottom-width:5px}
+.file-sheet{border:1px solid #91aebe;border-top:4px solid #102f45;background:#fffdf6;border-radius:0 10px 10px 10px;padding:18px;margin-top:6px;min-height:210px}.file-sheet h3{margin:0 0 12px}
+details.drawer{border:1px solid #a6bdca;border-radius:10px;background:#f8fbfd;overflow:hidden;margin:16px 0}.drawer>summary{padding:14px 16px;background:#e5eff5;color:#12364f}.drawer[open]>summary{border-bottom:1px solid #a6bdca}.drawer-content{padding:6px 16px 16px}.drawer-content>p:last-child{margin-bottom:0}
+.record-group{border:1px solid #9db8c6;border-radius:10px;margin:14px 0;overflow:hidden;background:#f5f9fb}.record-group.ready{border-color:#398358}.record-group>summary{padding:13px 15px;background:#e7f2f5}.record-group.ready>summary{background:#dcf2e5;color:#145333}
+.record-fields{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr);margin:0;padding:6px 16px 12px}.record-fields dt,.record-fields dd{padding:10px 0;border-bottom:1px solid #c6d9df;margin:0;overflow-wrap:anywhere}.record-fields dt{font-weight:600;padding-right:14px;font-size:.88rem}.record-fields dd{white-space:pre-wrap}
+.record-pending{padding:0 16px 12px;color:#4c6475}.record-tag{font-size:.77rem;margin-left:6px;font-weight:400}.record-copy{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:14px;border:1px solid #c0d0da;border-radius:8px}
+fieldset{border:2px solid #9bb9c8;border-radius:12px;padding:18px;margin:24px 0;background:#f7fafc}legend{padding:0 9px;font-size:1.01rem}.decision-state{display:inline-block;font-size:.77rem;border-radius:5px;padding:3px 8px;margin-bottom:12px;background:#fff0c2;color:#654600}
+fieldset.correct{border:2px solid #21834f;background:#f2fbf5;color:#102f45;padding:18px}fieldset.wrong{border:2px solid #b73531;background:#fff7f5;color:#102f45;padding:18px}fieldset.pending{color:#102f45}
+fieldset.correct .decision-state{background:#d5f0df;color:#145333}fieldset.wrong .decision-state{background:#ffdfda;color:#7e211d}
+.pick{background:white;border:2px solid #b9ccd7;padding:14px;border-radius:10px;font-weight:400;gap:12px}.pick:hover{border-color:#47798f}.pick.selected.pending{background:#fff0c2;border-color:#9c6a09;color:#533900}.pick.selected.correct{background:#d8f2e1;border:2px solid #21834f;color:#124b2d;padding:14px}.pick.selected.wrong{background:#ffe1dc;border:2px solid #b73531;color:#7e211d;padding:14px}.pick input{accent-color:#00796d;min-width:20px}.pick span{flex:1}.pick .choice-mark{flex:none;font-weight:bold;font-size:1.1rem}
+.fb{margin:16px 0 0;padding:13px 15px;border-radius:8px;border-left:5px solid #9c6a09;background:#fff3d4;color:#624500}.fb.correct{background:#d8f2e1;border-color:#21834f;color:#124b2d}.fb.wrong{background:#ffe1dc;border-color:#b73531;color:#7e211d}
+fieldset:disabled{opacity:1;background:#edf2f5;border-color:#b6c8d2}.decision-locked{font-size:.86rem;color:#4c6475}#lockmsg{font-size:.91rem;background:#e4f1f3;border-radius:8px;padding:12px 14px;color:#174e59}
+textarea{border:2px solid #8aa8b9;background:#fff;border-radius:10px;min-height:165px}.writing-status{font-size:.85rem;color:#476174}.writing-status.reviewed{color:#145333;font-weight:bold}.worked{border:1px solid #ad8b39;border-radius:10px;background:#fff7df}.worked>summary{padding:12px 0}
+.completion-banner{background:#d5f0df;color:#145333;border:2px solid #21834f;border-radius:10px;padding:18px;margin:18px 0}.completion-banner:empty{display:none}.optional{font-size:.88rem;color:#486172}.navigation{align-items:center}.navigation button{min-width:110px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b76900;outline-offset:3px}footer{color:#31556b;max-width:1510px}#resource-status:empty{display:none}
+@media(max-width:1300px){#interactive{grid-template-columns:180px minmax(0,1fr) 315px;gap:16px;padding:22px 16px}main,aside{padding:20px}.journey{grid-template-columns:1fr}.journey article{display:flex;gap:12px}.journey p{margin:0}}
+@media(max-width:1100px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2;position:static}.journey{grid-template-columns:repeat(3,1fr)}.journey article{display:block}.journey p{margin-top:8px}}
+@media(max-width:700px){#interactive{display:flex;flex-direction:column;padding:14px;gap:14px}.stages{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0}.stages button{min-width:0;width:100%;padding:11px 9px}.stages button:last-child{grid-column:1/-1}.stages .stage-label{font-size:.85rem}main,aside{padding:18px;position:static}.journey{grid-template-columns:1fr}.journey article{display:flex;gap:12px}.journey p{margin:0}.meter{padding:0 14px;flex-wrap:wrap;gap:6px}.meter progress{width:100%;flex:auto}aside{order:1}main{order:2}.stages{order:0}.file-sheet{min-height:0}.record-fields{grid-template-columns:1fr}.record-fields dt{border:0;padding-bottom:0}.record-fields dd{padding-top:2px}.pick{padding:12px}.pick.selected.correct,.pick.selected.wrong{padding:12px}fieldset,fieldset.correct,fieldset.wrong{padding:14px}.resources{font-size:.87rem}.record-tag{display:block;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}header h1,header>p{grid-column:1}header>p{margin-top:8px}header>#saved-work-toggle{grid-column:2;grid-row:1/3}
+.onscreen-note{background:#e2f2ef;border-left:4px solid #00796d;padding:14px 16px;border-radius:8px}.completion-banner.needs-review{background:#fff3d4;border-color:#9c6a09;color:#624500}.completion-banner.is-complete{background:#d5f0df;border-color:#21834f;color:#145333}#download-answers{margin-top:12px}.worked{padding:10px 18px}.worked[open]{border-color:#9c7d31}#shared-checklist-title{margin-top:24px}
+@media(max-width:700px){header{display:block}header>#saved-work-toggle{margin-top:16px}}
+</style></head><body><header><h1>Help Alder complete its purchase</h1><p>Course 4 · Week 4B · Practice and self-review</p></header><p class="resources">This edition has revised questions. Your earlier saved work remains in the previous version linked on the course page.</p><noscript><section class="resources"><p>This exercise uses JavaScript for checks and saved work. Read the <a href="fallback.html">complete text alternative</a> or <a href="fallback.pdf">PDF alternative</a> for the evidence, decisions, feedback and worked comparison.</p></section></noscript><div id="live" class="sr" aria-live="polite"></div><section id="desk-progress" aria-label="Assignment progress"></section><section id="interactive"><nav id="stages" class="stages" aria-label="Assignment stages"></nav><main id="current-pane"></main><aside><p class="eyebrow">Open a file · follow the evidence</p><h2>Case evidence</h2><div id="evidence"></div><details class="drawer" id="quality-reference"><summary>Quality reference</summary><div class="drawer-content"><h3>Keep three records</h3><p>Route: parties, channel, account, permission and evidence. Comparison: equal scope, actual quantity rules and one-off fees. Calendar: issue dates, due dates, expiry, term and renewal.</p><h3>Preserve the condition</h3><p>A lower unit rate can require a larger minimum. Quarterly billing does not create a quarterly cancellation right.</p><h3>Request is not agreement</h3><p>Record the exact amendment and its owner. Keep the current terms until the authorised parties confirm a change.</p><h3>Review your own entries</h3><p>Structured decisions are checked. Written entries are self-reviewed against the supplied criteria; a completion tick is not purchase permission.</p></div></details></aside></section><script>window.ACTIVITY_DATA={"ratings":[],"version":"v4-foundations-20261210","activity_id":"aws-sales-c4-w4b-route-record-sales-route-subscription-foundations","compatibility":"c4-w4b-route-record-1-sales-route-subscription-foundations","title":"Explain an existing subscription change","stages":["Your assignment","Identify the purchase and entitlement","Read capabilities and usage","Check limits and commitment","Your brief and review"],"intro":"FennCare already uses HelioDesk SaaS. Its account executive needs a clear explanation of a seat increase, a requested feature and the plan\u2019s usage boundaries.","task":"Read the current subscription and requested change. Make six decisions, then write a subscription-change brief and a customer explanation. The terms in these fictional records apply to this exercise only.","stage_prompts":["Read the supplied subscription and customer request.","Distinguish a quantity change from another subscription; use the purchased-seat rule.","Separate a feature tier from seat quantity and identify the chargeable usage.","Read the hard limit, alert and commitment without inventing flexibility.","Write both outputs, review against the criteria and preserve open confirmations."],"outputs":[{"label":"Subscription-change brief","prompt":"Identify the existing subscription and current 20-seat entitlement, requested 5-seat increase and 1 June date, separate Pro capability request, and the supplier confirmations needed: eligibility, revised charge, partial-period treatment and end/renewal-date effect. Keep requests separate from confirmed changes."},{"label":"Customer explanation","prompt":"Explain the current purchased-seat charge, why extra Standard seats do not supply Pro reporting, and how the included storage, overage, hard limit and alert differ. Explain the annual commitment versus monthly bills without promising a cancellation right."}],"evidence":{"Current subscription":"FennCare has HelioDesk Standard for 20 purchased named-user seats. The agreement runs 1 January\u201331 December 2027, billed monthly. It charges for purchased seats, not active logins; 18 people currently use it. Standard includes basic reporting. Advanced reporting belongs to Pro. No Pro upgrade is included in the current record.","Usage and limits":"Across the whole subscription, the fixed subscription fee includes 1,000 GB of storage use in each monthly measurement period. Usage above 1,000 GB costs EUR0.02 per extra GB until a hard storage limit of 2,000 GB. At that hard limit, further storage is blocked unless the capacity arrangement is changed. The separate EUR600 monthly budget alert only sends a notification; it does not stop consumption or charges. The latest measured monthly storage use is 1,200 GB.","Customer request":"The customer asks for 5 additional Standard seats from 1 June 2027 and asks whether those seats will unlock advanced reporting. This is the same existing HelioDesk subscription, not another deployment. The supplier has not confirmed change eligibility, a Pro upgrade price, the effective date, any partial-period charge, or whether the existing end/renewal dates would change.","Purchasing contact":"The sales rep coordinates the supplier response with FennCare\u2019s purchasing contact. No cancellation right, seat-reduction right or automatic plan upgrade is supplied. Monthly invoices do not establish any of those rights."},"questions":[{"id":"transaction","stage":1,"prompt":"What commercial action does the request for 5 extra Standard seats describe?","options":[{"id":"a","text":"A new SaaS subscription.","correct":false,"feedback":"The record identifies the same existing subscription."},{"id":"b","text":"A quantity change to the existing subscription.","correct":true,"feedback":"Correct. The customer requests a seat-quantity change; the supplier must confirm its terms."},{"id":"c","text":"A renewal into the next annual term.","correct":false,"feedback":"No next-term renewal is requested."},{"id":"d","text":"An automatic upgrade to Pro.","correct":false,"feedback":"The request for Standard seats does not approve Pro capabilities."}]},{"id":"seats","stage":1,"prompt":"Before any change is confirmed, which quantity is chargeable under this subscription?","options":[{"id":"a","text":"18 active users.","correct":false,"feedback":"This offer charges purchased seats, not active logins."},{"id":"b","text":"25 seats because the customer requested 5 more.","correct":false,"feedback":"The requested change has not been agreed or taken effect."},{"id":"c","text":"One company account regardless of seats.","correct":false,"feedback":"The subscription explicitly uses a purchased-seat quantity."},{"id":"d","text":"20 purchased named-user seats.","correct":true,"feedback":"Correct. Twenty purchased seats remain the current billable quantity."}]},{"id":"capability","stage":2,"prompt":"Will adding 5 Standard seats supply advanced reporting?","options":[{"id":"a","text":"No; confirm the Pro plan change and its terms separately.","correct":true,"feedback":"Correct. More Standard seats and a Pro capability upgrade are different changes."},{"id":"b","text":"Yes, because 25 seats automatically unlock Pro.","correct":false,"feedback":"The record assigns that feature to Pro, not to a user threshold."},{"id":"c","text":"Renew Standard so advanced reporting becomes part of that plan.","correct":false,"feedback":"Renewing the same Standard plan does not supply a capability reserved for Pro."},{"id":"d","text":"Use the storage overage allowance to unlock advanced reporting.","correct":false,"feedback":"Storage usage and feature entitlement are different parts of the offer."}]},{"id":"allowance","stage":2,"prompt":"At 1,200 GB measured monthly use, how much is above the included allowance?","options":[{"id":"a","text":"1,200 GB at EUR0.02 per GB.","correct":false,"feedback":"The first 1,000 GB is already included in the fixed fee."},{"id":"b","text":"1,000 GB at EUR0.02 per GB.","correct":false,"feedback":"Included usage is not additional usage."},{"id":"c","text":"200 GB at EUR0.02 per extra GB.","correct":true,"feedback":"Correct. The 1,000 GB allowance leaves 200 GB of additional chargeable use."},{"id":"d","text":"0 GB, because use is below the hard limit.","correct":false,"feedback":"A hard limit does not make all use beneath it included in the fixed fee."}]},{"id":"limit","stage":3,"prompt":"What should the rep explain about the 2,000 GB hard limit and EUR600 budget alert?","options":[{"id":"a","text":"Either boundary guarantees an automatic stop to charges.","correct":false,"feedback":"Only the supplied hard-limit rule blocks further storage; the alert has no stopping action."},{"id":"b","text":"The hard limit blocks further storage; the alert only notifies.","correct":true,"feedback":"Correct. Explain each control according to the stated behaviour."},{"id":"c","text":"The alert buys extra storage beyond the hard limit.","correct":false,"feedback":"A notification does not purchase capacity."},{"id":"d","text":"Paying overage automatically removes the hard limit.","correct":false,"feedback":"The supplied terms require a changed capacity arrangement beyond that hard limit."}]},{"id":"commitment","stage":3,"prompt":"Does monthly billing establish a right to cancel the annual agreement after any month?","options":[{"id":"a","text":"No; billing frequency does not establish a monthly exit right.","correct":true,"feedback":"Correct. Check the actual cancellation/change terms before promising an exit."},{"id":"b","text":"Yes; every monthly invoice starts a new one-month contract.","correct":false,"feedback":"The record states a January\u2013December agreement."},{"id":"c","text":"Yes; the annual term only fixes the price, not the purchase obligation.","correct":false,"feedback":"The stated annual agreement is a commitment; no separate monthly exit right is supplied."},{"id":"d","text":"No; cancellation is only available to customers who paid upfront.","correct":false,"feedback":"Payment frequency does not establish a universal cancellation rule; check the applicable agreement."}]}],"worked_note":"Existing HelioDesk Standard subscription: 20 purchased seats. Request: add 5 Standard seats from 1 June; Pro advanced reporting is a separate plan question. Ask the supplier to confirm eligibility, effective date, revised charges, partial-period treatment and any end/renewal-date change. Coordinate confirmation with the customer purchasing contact. Until confirmed, the current subscription and terms remain the baseline.","worked_question":"The current charge covers 20 purchased seats despite 18 active users. Five additional Standard seats would not automatically include Pro reporting. The fixed fee includes 1,000 GB monthly storage use; 1,200 GB means 200 extra GB at EUR0.02 per GB, or EUR4 beyond the fixed fee. The 2,000 GB hard limit blocks further storage under the stated arrangement; the EUR600 alert only notifies. Monthly billing does not itself permit monthly cancellation of the January\u2013December agreement.","guides":[["Describe the purchase","New subscription, quantity/capacity change, plan upgrade and renewal are different commercial actions."],["Read the charging rule","Separate purchased seats from active users; fixed fee, included allowance and metered extra use can combine."],["Keep boundaries distinct","Feature tier, included usage, hard capacity limit and budget alert answer different questions."],["Confirm the change","Record present terms, requested change/date and the supplier confirmation. Separate billing frequency from commitment length; do not invent cancellation or proration rules."]],"rounds":false};</script><script>(function(root){'use strict';
+function empty(){return {edition:1,cur:0,answers:{},checked:{},note:'',question:'',reviewed:false,complete:false};}
+function items(D){return [...D.ratings,...D.questions].sort((a,b)=>a.stage-b.stage);}
+function valid(q,v){return v===''||(q.key?['1','2','3'].includes(v):q.options.some(o=>o.id===v));}
+function right(s,q){return s.checked[q.id]===s.answers[q.id]&&(q.key?s.answers[q.id]===q.key:q.options.some(o=>o.id===s.answers[q.id]&&o.correct));}
+function ratingsReady(s,stage,D){return D.ratings.filter(q=>q.stage===stage).every(q=>right(s,q));}
+function stageReady(s,stage,D){return items(D).filter(q=>q.stage===stage).every(q=>right(s,q));}
+function unlocked(s,index,D){return Number.isInteger(index)&&index>=0&&index<=4&&(index<=1||Array.from({length:index-1},(_,i)=>i+1).every(i=>stageReady(s,i,D)));}
+function allowed(s,q,D){return unlocked(s,q.stage,D)&&(q.key||ratingsReady(s,q.stage,D))&&D.questions.filter(v=>v.stage===q.stage&&D.questions.indexOf(v)<D.questions.indexOf(q)).every(v=>right(s,v));}
+function ready(s,D){return [1,2,3].every(i=>stageReady(s,i,D))&&!!s.note.trim()&&!!s.question.trim()&&s.reviewed===true;}
+function normalise(raw,D){
+ const s=JSON.parse(JSON.stringify(raw));
+ if(!s||s.edition!==1||!Number.isInteger(s.cur)||s.cur<0||s.cur>4||!s.answers||!s.checked||Array.isArray(s.answers)||Array.isArray(s.checked)||typeof s.note!=='string'||typeof s.question!=='string'||s.note.length>20000||s.question.length>20000||typeof s.reviewed!=='boolean'||typeof s.complete!=='boolean')throw Error('Invalid saved activity data');
+ const qs=items(D);for(const [id,v]of Object.entries(s.answers)){const q=qs.find(q=>q.id===id);if(!q||typeof v!=='string'||!valid(q,v))throw Error('Unknown saved answer');}
+ for(const [id,v]of Object.entries(s.checked)){if(!qs.some(q=>q.id===id)||typeof v!=='string')throw Error('Unknown saved check');}
+ s.complete=s.complete&&ready(s,D);while(!unlocked(s,s.cur,D))s.cur--;return s;
+}
+function change(s,id,value,D){
+ if(id==='note'||id==='question'){if(typeof value!=='string'||value.length>20000)return false;s[id]=value;s.reviewed=false;}
+ else if(id==='reviewed'){if(typeof value!=='boolean'||!unlocked(s,4,D))return false;s.reviewed=value;}
+ else{const qs=items(D),q=qs.find(q=>q.id===id);if(!q||!allowed(s,q,D)||!valid(q,value))return false;s.answers[id]=value;
+  // Reopen this and all subsequent decisions. Preserve answers, writing and attempt history.
+  const order=qs.findIndex(q=>q.id===id);for(const next of qs.slice(order))delete s.checked[next.id];s.reviewed=false;
+ }
+ s.complete=false;while(!unlocked(s,s.cur,D))s.cur--;return true;
+}
+function check(s,id,D){const q=items(D).find(q=>q.id===id);if(!q||!allowed(s,q,D))return false;s.checked[id]=s.answers[id]||'';s.complete=false;return true;}
+function go(s,index,D){if(!unlocked(s,index,D))return false;s.cur=index;return true;}
+function total(s,ids){const vals=ids.map(id=>s.answers[id]);return vals.every(v=>['1','2','3'].includes(v))?vals.reduce((n,v)=>n+Number(v),0):null;}
+function complete(s,D){s.complete=ready(s,D);return s.complete;}
+const api={empty,items,valid,right,ratingsReady,stageReady,unlocked,allowed,ready,normalise,change,check,go,total,complete};
+if(typeof module!=='undefined')module.exports=api;root.CRMPractice=api;
+})(typeof window!=='undefined'?window:globalThis);
+</script><script>/* Shared local-only progress and attempt history. No network, analytics or account storage. */
+(function (global) {
+  'use strict';
+  const SCHEMA = 1, LIMIT = 1800000;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function validateData(value, depth = 0) {
+    if (depth > 60) throw Error('Saved data is too deeply nested');
+    if (value === null || typeof value === 'boolean') return;
+    if (typeof value === 'string') { if (value.length > 100000) throw Error('Saved text is too long'); return; }
+    if (typeof value === 'number') { if (!Number.isFinite(value)) throw Error('Invalid number'); return; }
+    if (typeof value !== 'object') throw Error('Invalid saved value');
+    for (const [key, item] of Object.entries(value)) {
+      if (['__proto__', 'constructor', 'prototype'].includes(key)) throw Error('Unsafe saved key');
+      validateData(item, depth + 1);
+    }
+  }
+  function parse(raw, id, compatibility) {
+    if (raw === null) return null;
+    if (raw.length > LIMIT) throw Error('Saved copy is too large');
+    const value = JSON.parse(raw); validateData(value);
+    if (!value || value.schema !== SCHEMA || value.id !== id || typeof value.epoch !== 'string' || !Number.isInteger(value.revision) || value.revision < 0) throw Error('Invalid saved copy');
+    if (value.cleared === true) return value;
+    if (value.compatibility !== compatibility) throw Error('Saved copy belongs to a different activity edition');
+    if (!value.snapshot || !Array.isArray(value.history)) throw Error('Incomplete saved copy');
+    for (const attempt of value.history) {
+      if (!attempt || typeof attempt.title !== 'string' || typeof attempt.when !== 'string' || !Array.isArray(attempt.answers) || !Array.isArray(attempt.feedback)) throw Error('Invalid attempt');
+      if (attempt.answers.some(x => !x || typeof x.label !== 'string' || typeof x.value !== 'string') || attempt.feedback.some(x => typeof x !== 'string')) throw Error('Invalid attempt detail');
+    }
+    return value;
+  }
+  function createStore(getStorage, id, compatibility, random = () => String(Date.now()) + '-' + Math.random().toString(36).slice(2)) {
+    const key = 'futurelearn:progress:v1:' + id;
+    let baseline = null, epoch = random(), revision = 0, ready = false, paused = false;
+    function load() {
+      let raw;
+      try { raw = getStorage().getItem(key); } catch { ready = false; return {status: 'unavailable'}; }
+      try {
+        const value = parse(raw, id, compatibility);
+        baseline = raw; ready = true; paused = false;
+        if (value) { epoch = value.epoch; revision = value.revision; }
+        return {status: 'ok', value};
+      } catch (error) { baseline = raw; ready = true; paused = true; return {status: 'invalid', message: error.message}; }
+    }
+    function save(snapshot, history) {
+      if (!ready) {
+        const result = load();
+        if (result.status !== 'ok') return result;
+        if (result.value) { paused = true; return {status: 'conflict', value: result.value}; }
+      }
+      if (paused) return {status: 'paused'};
+      try {
+        const storage = getStorage(), current = storage.getItem(key);
+        if (current !== baseline) {
+          paused = true;
+          let value = null;
+          try { value = parse(current, id, compatibility); } catch {}
+          return {status: 'conflict', value, generationChanged: !!value && value.epoch !== epoch};
+        }
+        const value = {schema: SCHEMA, id, compatibility, epoch, revision: revision + 1, snapshot, history};
+        validateData(value);
+        const raw = JSON.stringify(value);
+        if (raw.length > LIMIT) throw Error('Saved work is too large');
+        storage.setItem(key, raw);
+        if (storage.getItem(key) !== raw) { paused = true; return {status: 'conflict'}; }
+        baseline = raw; revision++; return {status: 'ok'};
+      } catch { return {status: 'unavailable'}; }
+    }
+    function erase(legacyKeys = []) {
+      try {
+        const storage = getStorage();
+        // A tombstone contains no learner work and fences delayed saves in older tabs.
+        const value = {schema: SCHEMA, id, epoch: random(), revision: 0, cleared: true};
+        const raw = JSON.stringify(value);
+        storage.setItem(key, raw);
+        if (storage.getItem(key) !== raw) throw Error('Erase did not persist');
+        for (const legacy of legacyKeys) { if (legacy !== key) storage.removeItem(legacy); }
+        if (legacyKeys.some(legacy => legacy !== key && storage.getItem(legacy) !== null)) throw Error('Legacy erase failed');
+        baseline = raw; epoch = value.epoch; revision = 0; ready = true; paused = false;
+        return {status: 'ok', value};
+      } catch { paused = true; return {status: 'unavailable'}; }
+    }
+    return {key, load, save, erase, pause: () => { paused = true; }, get epoch() { return epoch; }};
+  }
+
+  // Presentation is encoded as inert, allowlisted DOM data, never stored/replayed HTML.
+  // Keeping existing keyed nodes retains their directly attached input/click listeners.
+  const TAGS = new Set('main figure figcaption aside header footer nav time output sup sub u s kbd samp mark abbr cite q wbr div section article p span strong b em i small ul ol li dl dt dd h1 h2 h3 h4 h5 h6 label fieldset legend input textarea select option optgroup button a img details summary table caption thead tbody tfoot tr th td blockquote pre code br hr progress meter svg g path circle rect line polyline polygon text title desc'.split(' '));
+  const ATTR = /^(id|class|hidden|disabled|open|checked|selected|type|name|value|for|role|tabindex|maxlength|min|max|step|rows|cols|multiple|placeholder|autocomplete|inputmode|width|height|alt|title|target|rel|colspan|rowspan|scope|viewBox|d|cx|cy|r|x|y|x1|x2|y1|y2|points|fill|stroke|stroke-width|preserveAspectRatio|aria-[a-z-]+|data-[a-z0-9-]+)$/;
+  function createCodec(document, rootIds, media = []) {
+    const urls = [...new Set([...document.querySelectorAll('img[src],a[href]')].map(e => e.getAttribute(e.tagName === 'IMG' ? 'src' : 'href')).concat(media).filter(x => typeof x === 'string'))].sort();
+    const transient = new Set(['pop', 'wob', 'newly-solved']);
+    function attributes(node) {
+      const result = {};
+      for (const a of node.attributes) {
+        if (ATTR.test(a.name)) result[a.name] = a.name === 'class' ? a.value.split(/\s+/).filter(x => !transient.has(x)).join(' ') : a.value;
+        else if ((a.name === 'src' || a.name === 'href') && urls.includes(a.value)) result[a.name] = urls.indexOf(a.value);
+      }
+      const style = {};
+      for (const name of node.style) {
+        const value = node.style.getPropertyValue(name);
+        if (/^(width|height|opacity|transform|background-color|color|border-color|--[a-z-]+)$/.test(name) && /^[a-z0-9\s#%.,()+-]+$/i.test(value) && !/url|expression/i.test(value)) style[name] = value;
+      }
+      if (Object.keys(style).length) result.style = style;
+      return result;
+    }
+    function encode(node) {
+      if (node.nodeType === 3) return ['#', node.data];
+      if (node.nodeType !== 1 || !TAGS.has(node.localName)) return null;
+      const props = {};
+      if (node.matches('input:not([type=file]),textarea,select')) { props.value = node.value; if (node.matches('input[type=checkbox],input[type=radio]')) props.checked = node.checked; }
+      return [node.localName, attributes(node), props, [...node.childNodes].map(encode).filter(Boolean)];
+    }
+    function validate(tree, budget = {n: 0}, depth = 0) {
+      if (++budget.n > 25000 || depth > 50 || !Array.isArray(tree)) throw Error('Invalid saved view');
+      if (tree[0] === '#') { if (tree.length !== 2 || typeof tree[1] !== 'string') throw Error('Invalid text'); return; }
+      if (tree.length !== 4 || !TAGS.has(tree[0]) || !tree[1] || !tree[2] || !Array.isArray(tree[3])) throw Error('Invalid saved element');
+      for (const [name, value] of Object.entries(tree[1])) {
+        if (name === 'href' || name === 'src') { if (!Number.isInteger(value) || !urls[value]) throw Error('Invalid resource'); }
+        else if (name === 'style') {
+          if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Invalid style');
+          for (const [k, v] of Object.entries(value)) if (!/^(width|height|opacity|transform|background-color|color|border-color|--[a-z-]+)$/.test(k) || typeof v !== 'string' || !/^[a-z0-9\s#%.,()+-]+$/i.test(v) || /url|expression/i.test(v)) throw Error('Invalid style value');
+        } else if (!ATTR.test(name) || typeof value !== 'string') throw Error('Invalid attribute');
+      }
+      if (Object.keys(tree[2]).some(x => !['value', 'checked'].includes(x)) || (tree[2].value !== undefined && typeof tree[2].value !== 'string') || (tree[2].checked !== undefined && typeof tree[2].checked !== 'boolean')) throw Error('Invalid control');
+      for (const child of tree[3]) validate(child, budget, depth + 1);
+    }
+    const treeKey = tree => tree[0] === '#' ? null : tree[1].id ? 'id:' + tree[1].id : tree[0] === 'input' && tree[1].name ? 'input:' + tree[1].name + ':' + tree[1].value : tree[0] === 'option' ? 'option:' + tree[1].value : tree[0] === 'label' && tree[3].some(x => x[0] === 'input') ? 'label:' + treeKey(tree[3].find(x => x[0] === 'input')) : null;
+    function nodeKey(node) { return node.nodeType === 1 ? treeKey(encode(node)) : null; }
+    function patch(node, tree, svg = false) {
+      if (tree[0] === '#') { if (node?.nodeType === 3) { node.data = tree[1]; return node; } return document.createTextNode(tree[1]); }
+      const inSvg = svg || tree[0] === 'svg';
+      if (!node || node.nodeType !== 1 || node.localName !== tree[0]) node = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', tree[0]) : document.createElement(tree[0]);
+      const attrs = tree[1];
+      for (const a of [...node.attributes]) if ((ATTR.test(a.name) || ['src', 'href', 'style'].includes(a.name)) && !(a.name in attrs)) node.removeAttribute(a.name);
+      for (const [name, value] of Object.entries(attrs)) {
+        if (name === 'style') { node.removeAttribute('style'); for (const [k, v] of Object.entries(value)) node.style.setProperty(k, v); }
+        else node.setAttribute(name, name === 'src' || name === 'href' ? urls[value] : value);
+      }
+      const old = [...node.childNodes], used = new Set(), next = [];
+      for (let i = 0; i < tree[3].length; i++) {
+        const child = tree[3][i], key = treeKey(child);
+        let match = key ? old.find(x => !used.has(x) && nodeKey(x) === key) : null;
+        if (!match && old[i] && !used.has(old[i]) && !nodeKey(old[i]) && ((child[0] === '#' && old[i].nodeType === 3) || old[i].localName === child[0])) match = old[i];
+        if (match) used.add(match);
+        next.push(patch(match, child, inSvg));
+      }
+      node.replaceChildren(...next);
+      for (const [key, value] of Object.entries(tree[2])) if (node.matches('input:not([type=file]),textarea,select')) node[key] = value;
+      return node;
+    }
+    function capture() { return Object.fromEntries(rootIds.map(id => { const tree = encode(document.getElementById(id)); if (!tree) throw Error('Missing supported activity root: ' + id); return [id, tree]; })); }
+    function restore(value) {
+      if (!value || Object.keys(value).sort().join('|') !== [...rootIds].sort().join('|')) throw Error('Saved view does not match');
+      for (const id of rootIds) { validate(value[id]); if (value[id][1]?.id !== id) throw Error('Invalid view root'); }
+      for (const id of rootIds) patch(document.getElementById(id), value[id]);
+    }
+    return {capture, restore, validate};
+  }
+
+  function mount(options) {
+    const document = global.document;
+    const codec = createCodec(document, options.roots || [], options.media || []);
+    const store = createStore(() => global.localStorage, options.id, options.compatibility);
+    let history = [], suspended = true, scheduled = false, lastSnapshot = '', health = 'ready';
+    const dialog = document.createElement('dialog'); dialog.className = 'ap-dialog'; dialog.setAttribute('aria-labelledby', 'ap-title');
+    dialog.innerHTML = '<h2 id="ap-title">Your saved work</h2><p>Work and checked attempts are saved automatically in this browser and device. Returning here restores your progress. This is not an account backup or cross-device sync. On a shared device, use Restart when finished.</p><p id="ap-status" role="status"></p><div class="ap-actions"><button type="button" id="ap-close">Close</button><button type="button" id="ap-load">Load latest saved work</button><button type="button" id="ap-export">Download a backup</button><button type="button" id="ap-import">Restore a backup</button><input type="file" id="ap-import-file" accept=".json,application/json" hidden><button type="button" id="ap-retry">Retry saving</button><button type="button" id="ap-restart">Restart activity</button></div><h3>Past attempts</h3><div id="ap-history"></div>';
+    document.body.append(dialog);
+    const status = dialog.querySelector('#ap-status'), list = dialog.querySelector('#ap-history');
+    const button = document.createElement('button'); button.type = 'button'; button.id = 'saved-work-toggle'; button.className = 'quiet ap-toggle';
+    const holder = document.querySelector('header .tools,.top .tools,#project-tools .tool-buttons,.toolbar') || document.querySelector('header,.intro');
+    (holder || document.body).append(button);
+    const live = document.createElement('span'); live.className = 'ap-sr'; live.setAttribute('role', 'status'); document.body.append(live);
+    const style = document.createElement('style');
+    style.textContent = '.ap-dialog{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-height:85vh;overflow:auto;border:2px solid #0a6b66;border-radius:12px;padding:20px;color:#172d35;background:white;font:16px/1.5 system-ui}.ap-dialog::backdrop{background:#172d3570}.ap-dialog h2{margin-top:0}.ap-actions{display:flex;flex-wrap:wrap;gap:8px}.ap-dialog button{font:inherit;min-height:44px;padding:8px 12px;border:2px solid #0a6b66;border-radius:6px;background:white;color:#075d56;cursor:pointer}.ap-dialog button:focus-visible,.ap-dialog summary:focus-visible{outline:3px solid #172d35;outline-offset:3px}.ap-dialog details{border-top:1px solid #bdcdd1;padding:10px 0}.ap-dialog summary{cursor:pointer;font-weight:650}.ap-dialog dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}.ap-dialog dt{font-weight:650}.ap-dialog p{overflow-wrap:anywhere}.ap-toggle{font-size:14px!important;min-height:44px!important}.ap-toggle.ap-warning{background:#fff0ce!important;color:#62430b!important}.ap-sr{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media print{.ap-dialog,.ap-toggle,.ap-sr{display:none!important}}';
+    document.head.append(style);
+    function message(code) {
+      const messages = {ready: 'Automatic saving is ready.', ok: 'Saved in this browser. Return here to resume.', restored: 'Your saved work and past attempts have been restored.', cleared: 'All saved work and attempts for this activity have been cleared. Downloaded files are unchanged.', unavailable: 'Saving is unavailable or storage is full. Your work is still on this page. Download a backup before leaving, then retry saving.', invalid: 'The saved copy is unreadable or belongs to a different edition. It has been kept unchanged. Download a backup before choosing Restart.', conflict: 'Another tab changed the saved work. Saving is paused to protect both copies. Download your current backup or load the latest saved work.', paused: 'Saving is paused. Download a backup or load the latest saved work.'};
+      health = code; const text = messages[code] || messages.paused;
+      status.textContent = text;
+      button.textContent = ['ok', 'restored'].includes(code) ? 'Saved work · ' + history.length : ['ready', 'cleared'].includes(code) ? 'Saved work' : 'Check saved work';
+      button.classList.toggle('ap-warning', ['unavailable', 'invalid', 'conflict', 'paused'].includes(code));
+      button.setAttribute('aria-label', 'Saved work and ' + history.length + ' past attempts. ' + text);
+      if (!['ready', 'ok', 'restored'].includes(code)) live.textContent = text;
+    }
+    function snapshot() { return {state: clone(options.getState()), view: codec.capture()}; }
+    function apply(value) {
+      suspended = true;
+      try {
+        if (!value || value.cleared) { history = []; options.reset(); }
+        else {
+          codec.restore(value.snapshot.view); options.setState(clone(value.snapshot.state));
+          history = clone(value.history); options.afterRestore?.();
+        }
+        lastSnapshot = JSON.stringify(snapshot());
+      } finally { suspended = false; }
+    }
+    function load() {
+      const loaded = store.load();
+      if (loaded.status !== 'ok') { message(loaded.status); return false; }
+      try { if (loaded.value) apply(loaded.value); message(loaded.value?.cleared ? 'cleared' : loaded.value ? 'restored' : 'ready'); return true; }
+      catch { store.pause(); suspended = false; message('invalid'); return false; }
+    }
+    function capture(force = false) {
+      if (suspended) return;
+      const current = snapshot(), text = JSON.stringify(current);
+      if (!force && text === lastSnapshot) return;
+      const saved = store.save(current, history);
+      if (saved.status === 'conflict' && (saved.value?.cleared || saved.generationChanged)) { const latest = store.load(); if (latest.status === 'ok') { apply(latest.value); message(latest.value?.cleared ? 'cleared' : 'restored'); return; } }
+      if (saved.status === 'ok') lastSnapshot = text;
+      message(saved.status);
+    }
+    function schedule() { if (!suspended && !scheduled) { scheduled = true; queueMicrotask(() => { scheduled = false; capture(); }); } }
+    function renderHistory() {
+      list.replaceChildren();
+      if (!history.length) { const p = document.createElement('p'); p.textContent = 'No checked attempts saved yet. Your unfinished work is saved as you go.'; list.append(p); }
+      history.forEach((attempt, index) => {
+        const details = document.createElement('details'), summary = document.createElement('summary'), when = document.createElement('p'), dl = document.createElement('dl');
+        summary.textContent = (index + 1) + '. ' + attempt.title; when.textContent = new Date(attempt.when).toLocaleString();
+        for (const answer of attempt.answers) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = answer.label; dd.textContent = answer.value; dl.append(dt, dd); }
+        details.append(summary, when, dl);
+        for (const text of attempt.feedback) { const p = document.createElement('p'); p.textContent = text; details.append(p); }
+        list.append(details);
+      });
+    }
+    function recordAttempt(action) {
+      const root = options.currentRoot?.() || document.querySelector('#interactive,main') || document.body;
+      const answers = [...root.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')].filter(e => !e.closest('[hidden]')).map(e => {
+        const label = (e.id && document.querySelector('label[for="' + global.CSS.escape(e.id) + '"]')?.textContent) || e.closest('label')?.textContent || e.closest('fieldset')?.querySelector('legend')?.textContent || e.name || e.id || 'Response';
+        return {label: label.trim(), value: e.matches('input[type=checkbox],input[type=radio]') ? (e.checked ? 'Selected: ' : 'Not selected: ') + e.value : e.tagName === 'SELECT' ? e.selectedOptions[0]?.textContent || e.value : e.value};
+      });
+      const feedback = [...root.querySelectorAll('.fb,.feedback,.field-feedback,[id$="-feedback"],[id^="feedback-"],#completion-status')].filter(e => !e.closest('[hidden]')).map(e => e.textContent.trim()).filter(Boolean);
+      history.push({when: new Date().toISOString(), title: (root.querySelector('h2,h3')?.textContent.trim() || options.title || document.title) + ' · ' + action, answers, feedback});
+      capture(true);
+    }
+    function restart(confirm = true) {
+      if (confirm && !global.confirm('Restart this activity? This permanently clears all saved answers, writing, progress and past attempts for this activity in this browser. Downloaded files are unchanged.')) return false;
+      const result = store.erase(options.legacyKeys || []);
+      if (result.status !== 'ok') { message(result.status); return false; }
+      apply(result.value); message('cleared'); renderHistory();
+      if (dialog.open) dialog.close();
+      (document.querySelector('#h-top,h1') || button).focus?.();
+      return true;
+    }
+    function backup() {
+      const data = JSON.stringify({schema: SCHEMA, id: options.id, compatibility: options.compatibility, epoch: 'backup', revision: 0, snapshot: snapshot(), history}, null, 2);
+      const a = document.createElement('a'), url = global.URL.createObjectURL(new Blob([data], {type: 'application/json'}));
+      a.href = url; a.download = options.id + '-saved-work.json'; a.click(); setTimeout(() => global.URL.revokeObjectURL(url), 1000);
+    }
+    button.addEventListener('click', () => { renderHistory(); dialog.showModal(); });
+    dialog.querySelector('#ap-close').addEventListener('click', () => { dialog.close(); button.focus(); });
+    dialog.querySelector('#ap-load').addEventListener('click', () => { load(); renderHistory(); });
+    dialog.querySelector('#ap-export').addEventListener('click', backup);
+    dialog.querySelector('#ap-import').addEventListener('click', () => dialog.querySelector('#ap-import-file').click());
+    dialog.querySelector('#ap-import-file').addEventListener('change', async event => {
+      const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+      try {
+        if (file.size > LIMIT) throw Error('Backup is too large');
+        const value = parse(await file.text(), options.id, options.compatibility);
+        if (!value || value.cleared) throw Error('Backup has no work');
+        for (const tree of Object.values(value.snapshot.view)) codec.validate(tree);
+        if (!global.confirm('Replace your current work and attempt history with this backup? Download your current backup first if you want to keep both.')) return;
+        const loaded = store.load(); if (loaded.status !== 'ok') { message(loaded.status); return; }
+        apply(value); capture(true); renderHistory();
+      } catch { status.textContent = 'That backup could not be restored. Current work and the saved copy are kept.'; }
+    });
+    dialog.querySelector('#ap-retry').addEventListener('click', () => capture(true));
+    dialog.querySelector('#ap-restart').addEventListener('click', () => restart());
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target || target.closest('.ap-dialog') || target === button) return;
+      if (target.type === 'submit' && target.form) return;
+      if ((options.restartIds || ['restart']).includes(target.id)) { event.preventDefault(); event.stopImmediatePropagation(); restart(!(options.confirmedRestartIds || ['erase-confirm']).includes(target.id)); }
+    }, true);
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target || target.closest('.ap-dialog') || target === button) return;
+      if (target.type === 'submit' && target.form) return;
+      if (/^(check|complete)-|-(check)$/.test(target.id) || Object.keys(target.dataset).some(k => /^(check|show|reveal|complete)/i.test(k)) || /^(check|compare my|i have reviewed|complete this)/i.test(target.textContent.trim())) recordAttempt(target.textContent.trim());
+      else schedule();
+    });
+    document.addEventListener('submit', event => { if (!event.target.closest('.ap-dialog')) recordAttempt('Check answer'); });
+    document.addEventListener('input', schedule); document.addEventListener('change', schedule);
+    document.addEventListener('toggle', schedule, true);
+    const observer = new global.MutationObserver(schedule);
+    for (const id of options.roots || []) observer.observe(document.getElementById(id), {subtree: true, childList: true, characterData: true, attributes: true});
+    global.addEventListener('storage', event => {
+      if (event.key !== store.key && event.key !== null) return;
+      let value = null; try { value = parse(global.localStorage.getItem(store.key), options.id, options.compatibility); } catch {}
+      if (value && (value.cleared || value.epoch !== store.epoch)) { const latest = store.load(); if (latest.status === 'ok') { apply(latest.value); message(latest.value?.cleared ? 'cleared' : 'restored'); } }
+      else message('conflict');
+    });
+    suspended = false;
+    load();
+    // A migrated legacy capstone has already restored itself; save it in the shared format.
+    if (options.legacyKeys?.length && health === 'ready') { history = clone(options.initialHistory?.() || []); capture(true); }
+    const controller = {capture, restart, load, backup, recordAttempt, get history() { return clone(history); }, get health() { return health; }, get key() { return store.key; }};
+    global.ActivityProgressController = controller;
+    return controller;
+  }
+  const api = {createStore, parse, validateData, createCodec, mount};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.ActivityProgress = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>/* This review task has no source workbook or Excel controls. */</script><script>(function(root){'use strict';
+function verdict(s,q){const a=s.answers[q.id],checked=Object.hasOwn(s.checked,q.id)&&s.checked[q.id]===(a||''),o=q.options.find(x=>x.id===a);
+ if(!checked)return {cl:'pending',label:a?'Not checked':'Choose an answer',text:a?'Not checked. Check this decision before continuing.':'Choose an answer using the case evidence, then check your decision.'};
+ if(o?.correct)return {cl:'correct',label:'✓ Correct',text:'Correct. '+o.feedback.replace(/^Correct\.\s*/,'')+' Continue with the next decision or stage.'};
+ return {cl:'wrong',label:'Try again',text:'Try again. '+(o?.feedback||'Choose an answer, then check it.').replace(/^Try again\.\s*/,'')+' Change your answer and check again.'};}
+function stageState(s,i,C,D){if(i===0)return s.cur>0||Object.keys(s.answers).length?'done':'current';if(i===4)return s.complete&&C.ready(s,D)?'done':C.unlocked(s,4,D)?'available':'locked';return C.stageReady(s,i,D)?'done':C.unlocked(s,i,D)?'available':'locked';}
+function progress(s,C,D){const checked=D.questions.filter(q=>C.right(s,q)).length,complete=s.complete&&C.ready(s,D);return {checked,complete,value:checked+(complete?1:0),max:D.questions.length+1};}
+const api={verdict,stageState,progress};if(typeof module!=='undefined')module.exports=api;root.CRMView=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>(function(){'use strict';
+const D=window.ACTIVITY_DATA,C=window.CRMPractice,V=window.CRMView,$=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state=C.empty(),progress=null,sourceTab=Object.keys(D.evidence)[0],exporting=false;
+function evidence(){return `<div class="file-tabs" role="tablist" aria-label="Case evidence">${Object.keys(D.evidence).map((s,i)=>`<button role="tab" type="button" class="file-tab file-${i%4}" id="source-${i}" aria-controls="case-evidence" aria-selected="${sourceTab===s}" tabindex="${sourceTab===s?0:-1}" data-source="${esc(s)}">${esc(s)}</button>`).join('')}</div><section id="case-evidence" role="tabpanel" aria-labelledby="source-${Object.keys(D.evidence).indexOf(sourceTab)}" class="file-sheet" tabindex="0"><h3>${esc(sourceTab)}</h3><div class="preserve">${esc(D.evidence[sourceTab])}</div></section>`;}
+function feedback(q){return V.verdict(state,q);}
+function questions(stage){return D.questions.filter(q=>q.stage===stage).map(q=>{const f=feedback(q),allowed=C.allowed(state,q,D);return `<fieldset ${allowed?'':'disabled'} id="decision-${q.id}" class="${f.cl}" aria-describedby="feedback-${q.id}"><legend>${esc(q.prompt)}</legend><span class="decision-state">${allowed?esc(f.label):'Locked · complete the decision above'}</span>${q.options.map(o=>{const selected=state.answers[q.id]===o.id;return `<label class="pick ${selected?'selected '+f.cl:''}"><input type="radio" name="${q.id}" id="answer-${q.id}-${o.id}" data-answer="${q.id}" value="${o.id}" ${selected?'checked':''} ${selected&&f.cl==='wrong'?'aria-invalid="true"':''} aria-describedby="feedback-${q.id}"><span>${esc(o.text)}</span>${selected&&f.cl==='correct'?'<b class="choice-mark" aria-label="Correct">✓</b>':''}</label>`;}).join('')}<button type="button" id="check-${q.id}" data-check="${q.id}">${f.cl==='correct'?'Checked ✓':'Check decision'}</button><p class="fb ${f.cl}" id="feedback-${q.id}" role="status">${allowed?esc(f.text):'Finish and check the previous decision to open this one.'}</p></fieldset>`;}).join('');}
+function resourceLinks(){return `<p class="onscreen-note"><strong>Complete this exercise on screen.</strong> Read the case evidence, make the decisions, then write and review both outputs. Saved work retains your attempt and lets you back it up.</p><p><a href="fallback.html">Complete text alternative</a> · <a href="fallback.pdf" download>Download PDF alternative</a></p>`;}
+function sharedChecklist(){if(!D.review_checklist)return '';let group='';return `<section aria-labelledby="shared-checklist-title"><h3 id="shared-checklist-title">${esc(D.review_checklist.title)}</h3>${D.review_checklist.items.map(item=>{const heading=item.group!==group?`</ul><h4>${esc(item.group)}</h4><ul>`:'';group=item.group;return heading+`<li>${esc(item.text)}</li>`;}).join('').replace('</ul>','')} </ul><p>${esc(D.review_checklist.use_note)}</p></section>`;}
+function pane(){
+ if(state.cur===0)return `<h2 id="pane-title" tabindex="-1">Your assignment</h2><p>${esc(D.intro)}</p><p>${esc(D.task)}</p>${resourceLinks()}<p>Work through the checked decisions, then write your own two outputs and compare them with the evidence and worked example. Your writing is self-reviewed. Use Saved work to revisit attempts or make a separate backup.</p>`;
+ if(state.cur<4)return `<h2 id="pane-title" tabindex="-1">${esc(D.stages[state.cur])}</h2><p>${esc(D.stage_prompts[state.cur])}</p>${questions(state.cur)}`;
+ return `<h2 id="pane-title" tabindex="-1">Your work and review</h2><p>Your structured decisions are checked. Complete your own writing below, then compare it with the sources. Saved work preserves the text you enter.</p><label class="field" for="note">${esc(D.outputs[0].label)}</label><p id="note-help">${esc(D.outputs[0].prompt)}</p><textarea id="note" aria-describedby="note-help" rows="9" maxlength="20000">${esc(state.note)}</textarea><label class="field" for="question">${esc(D.outputs[1].label)}</label><p id="question-help">${esc(D.outputs[1].prompt)}</p><textarea id="question" aria-describedby="question-help" rows="7" maxlength="20000">${esc(state.question)}</textarea><details id="worked-comparison" class="worked"><summary>Compare with the fixed worked example</summary><h3>${esc(D.outputs[0].label)}</h3><div class="preserve">${esc(D.worked_note)}</div><h3>${esc(D.outputs[1].label)}</h3><div class="preserve">${esc(D.worked_question)}</div><p>Your wording can differ. Check the evidence, meaning and action rather than copying the example. Free writing is not automatically graded for professional quality.</p></details>${sharedChecklist()}<label class="pick"><input id="reviewed" type="checkbox" ${state.reviewed?'checked':''}>${D.review_checklist?'I used the shared checklist to compare both outputs with the sources and worked example and made any necessary corrections.':'I compared both written outputs with the sources and worked example and made any necessary corrections.'}</label><button id="complete-practice" type="button" ${C.ready(state,D)?'':'disabled'}>Complete self-review</button><p id="completion-status" class="completion-banner" role="status">${state.complete?'Checked decisions and self-review complete. Your writing remains self-reviewed.':'Complete both written outputs and the review before finishing.'}</p>`;
+}
+function updateProgress(){
+ const p=V.progress(state,C,D);$('stages').innerHTML=D.stages.map((t,i)=>{const status=V.stageState(state,i,C,D);return `<button type="button" id="stage-${i}" class="${status}" data-go="${i}" ${C.unlocked(state,i,D)?'':'disabled'} ${state.cur===i?'aria-current="step"':''}><span class="stage-mark" aria-hidden="true">${status==='done'?'✓':i+1}</span><span class="stage-label">${esc(t)}<small>${status==='done'?'Complete':state.cur===i?'In progress':status==='locked'?'Complete earlier decisions':i===4?'Ready to write':'Ready to open'}</small></span></button>`;}).join('');
+ $('desk-progress').innerHTML=`<div class="meter"><label for="decision-progress">${p.complete?'✓ Practice complete':`${p.checked} of ${D.questions.length} decisions checked`}</label><progress id="decision-progress" max="${p.max}" value="${p.value}">${p.value} of ${p.max}</progress><span>${p.complete?'Your work is ready to revisit':'Green ticks show your progress'}</span></div>`;
+ const status=$('completion-status');if(status)status.className='completion-banner '+(p.complete?'is-complete':'needs-review');
+ const button=$('complete-practice');if(button)button.textContent=p.complete?'Completed ✓':'Complete self-review';
+}
+function render(focus=false){
+ const active=document.activeElement,remember=active?.id,selection=active&&typeof active.selectionStart==='number'?[active.selectionStart,active.selectionEnd]:null,scroll=[scrollX,scrollY],opened=[...document.querySelectorAll('#interactive details[open][id]')].map(e=>e.id);
+ $('current-pane').innerHTML=`<p class="eyebrow">${state.cur===0?'Your sales-support desk':state.cur<4?'Your review · '+state.cur+' of 3':'Your work · compare and review'}</p>`+pane()+`<p id="lockmsg" role="status">${state.cur===0?'Open the case-file tabs, then start the first review decision.':state.cur<4?(C.stageReady(state,state.cur,D)?'✓ This stage is checked. Continue when you are ready.':'Check and correct each decision to complete this stage.'):'Your writing is self-reviewed. Compare both outputs before completing the review.'}</p><div class="navigation"><button type="button" data-go="${state.cur-1}" ${state.cur>0?'':'disabled'}>Previous</button>${state.cur<4?`<button type="button" id="continue" data-go="${state.cur+1}" ${C.unlocked(state,state.cur+1,D)?'':'disabled'}>${state.cur===0?'Start the exercise →':'Continue →'}</button>`:''}</div>`;
+ $('evidence').innerHTML=evidence();updateProgress();for(const id of opened){const el=$(id);if(el?.tagName==='DETAILS')el.open=true;}
+ if(focus)$('pane-title')?.focus();else if(remember){const restored=$(remember);if(restored){restored.focus({preventScroll:true});if(selection&&restored.setSelectionRange)restored.setSelectionRange(...selection);}scrollTo(...scroll);}
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.source){sourceTab=b.dataset.source;render();$('source-'+Object.keys(D.evidence).indexOf(sourceTab))?.focus();}
+ else if(b.dataset.go!==undefined){if(C.go(state,Number(b.dataset.go),D)){render(true);progress?.capture();}}
+ else if(b.dataset.check){C.check(state,b.dataset.check,D);const q=D.questions.find(q=>q.id===b.dataset.check);render();$('live').textContent=feedback(q).text;progress?.capture();}
+ else if(b.id==='complete-practice'){if(C.complete(state,D)){render();$('live').textContent='Practice complete. Evidence decisions checked; writing self-reviewed.';progress?.capture();}}
+
+});
+function changed(e){const a=e.target;if(e.type==='change'&&['note','question'].includes(a.id)&&state[a.id]===a.value)return;let ok=false;if(a.dataset.answer)ok=C.change(state,a.dataset.answer,a.value,D);else if(a.id==='note'||a.id==='question')ok=C.change(state,a.id,a.value,D);else if(a.id==='reviewed')ok=C.change(state,'reviewed',a.checked,D);if(!ok)return;
+ if(e.type==='input'&&['note','question'].includes(a.id)){
+  const review=$('reviewed');if(review)review.checked=false;
+  const complete=$('complete-practice');if(complete)complete.disabled=true;
+  const exportButton=$('download-answers');if(exportButton)exportButton.disabled=true;
+  const status=$('completion-status');if(status)status.textContent='Your writing changed. Compare both outputs and complete the review again.';
+  updateProgress();
+ }else render();
+ progress?.capture();
+}
+document.addEventListener('keydown',e=>{const b=e.target.closest('[data-source]');if(!b||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const names=Object.keys(D.evidence),i=names.indexOf(sourceTab),next=e.key==='Home'?0:e.key==='End'?names.length-1:(i+(e.key==='ArrowRight'?1:-1)+names.length)%names.length;sourceTab=names[next];render();$('source-'+next)?.focus();});
+document.addEventListener('change',changed);document.addEventListener('input',e=>{if(['note','question'].includes(e.target.id))changed(e);});
+render();progress=window.ActivityProgress.mount({id:D.activity_id,compatibility:D.compatibility,roots:['interactive'],getState:()=>state,setState:s=>{state=C.normalise(s,D);},afterRestore:()=>render(),reset:()=>{state=C.empty();render();},currentRoot:()=>$('current-pane')});
+window.crmState=()=>JSON.parse(JSON.stringify(state));})();
+</script></body></html>
