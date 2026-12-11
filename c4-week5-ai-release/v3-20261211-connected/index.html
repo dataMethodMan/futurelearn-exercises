@@ -1,0 +1,543 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI exercise: verify and release the response</title><style>:root{font-family:Arial,sans-serif;color:#183247;background:#f3f5f7;font-size:17px;line-height:1.55}*{box-sizing:border-box}body{margin:0}header,.resources{padding:20px max(20px,calc((100vw - 1450px)/2));background:#fff;border-bottom:1px solid #ccd5df}header{display:flex;align-items:center;justify-content:space-between;gap:18px}h1{font-size:1.6rem;line-height:1.2;margin:0}h2{font-size:1.3rem;line-height:1.3;margin:0 0 18px}h3{font-size:1.06rem;line-height:1.35}button,input,select,textarea{font:inherit}button{min-height:44px;border:2px solid #285b80;border-radius:7px;padding:9px 14px;background:#fff;color:#183247;cursor:pointer}button:hover:not(:disabled){background:#eaf1f7}button:disabled{opacity:.48;cursor:default}button.primary,#complete-practice{background:#203d56;color:white}.tools,.actions,.navigation{display:flex;gap:12px;flex-wrap:wrap}.resources{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:.94rem}.resources p{flex:1;min-width:220px;margin:0}a{color:#185981}a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #bb6c00;outline-offset:3px}.skip{position:absolute;left:-10000px}.skip:focus{left:20px;top:20px;z-index:20;background:white;padding:12px}#interactive{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:20px;max-width:1500px;padding:24px;margin:auto}.stages{display:flex;flex-direction:column;gap:10px}.stages button{text-align:left}.stages button[aria-current=step]{background:#203d56;color:white}main,aside{min-width:0;background:white;border:1px solid #d5dde5;border-radius:10px;padding:24px}aside{font-size:.9rem;align-self:start}.guide ol{padding-left:24px}.guide li{margin-bottom:8px}.cases{display:grid;grid-template-columns:1fr 1fr;gap:16px}.case{border:1px solid #ccd7e1;border-radius:8px;padding:18px;background:#fafbfd}.case h3{margin-top:0}.case ul{padding-left:20px}.case li{margin-bottom:12px}.cloud{background:#edf3f8;padding:12px;border-left:3px solid #3d6888}.ratings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.rating{padding:14px;background:#fff7e6;border:1px solid #e3d8bb;border-radius:6px}.rating label{font-weight:bold;display:block;margin-bottom:10px}select{width:100%;min-height:46px;border:1px solid #708597;border-radius:4px;background:white}.fb{border-left:3px solid #7d9bb3;padding-left:12px;font-size:.95rem;overflow-wrap:anywhere}.fb:empty{display:none}fieldset{border:1px solid #b9cad7;border-radius:7px;padding:18px;margin:24px 0}legend{font-weight:bold;padding:0 7px}.pick{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #c9d5df;border-radius:6px;margin:10px 0;min-height:46px}.pick input{flex:none;width:20px;height:20px;margin-top:3px}fieldset:disabled{opacity:.65}.totals{display:flex;gap:12px;flex-wrap:wrap}.totals div{border:1px solid #b9cddd;background:#edf3f9;border-radius:7px;padding:14px;flex:1;min-width:140px}.totals dt{font-size:.9rem}.totals dd{font-size:1.5rem;font-weight:bold;margin:0}blockquote{margin:16px 0;background:#fff5dd;border-left:4px solid #a76b19;padding:18px}.field{display:block;font-weight:bold;margin:22px 0 8px}textarea{width:100%;min-height:145px;padding:12px;line-height:1.5;border:1px solid #718899;border-radius:6px;resize:vertical}.navigation{justify-content:space-between;border-top:1px solid #d2dde5;margin-top:28px;padding-top:20px}details{margin:18px 0}summary{cursor:pointer;font-weight:bold;min-height:44px;padding:10px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#lockmsg:empty{display:none}#completion-status{font-weight:bold}@media(max-width:1150px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2}.ratings{grid-template-columns:1fr 1fr}.cases{grid-template-columns:1fr}}@media(max-width:700px){header{align-items:flex-start;flex-direction:column}#interactive{display:block;padding:12px}.stages{margin-bottom:16px}.stages button{width:100%}main,aside{padding:18px}.ratings{grid-template-columns:1fr}aside{margin-top:18px}.resources{padding:16px}.case{padding:14px}h1{font-size:1.4rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+.record{padding:14px;background:#f1f4f7;border-left:3px solid #627b91;margin:12px 0}.record dt{font-weight:bold}.record dd{margin:0 0 14px}.transcript p{margin:12px 0}.verdict{padding:12px;border-left:5px solid;border-radius:4px}.wrong{background:#fff0f0;color:#7c1520;border-color:#a82737}.pending{background:#fff5d6;color:#674600;border-color:#956600}.correct{background:#e9f5ed;color:#185b32;border-color:#287342}.writing-evidence{font-size:.94rem}.saved-warning{border-left:4px solid #956600;padding:12px}.method-list{padding-left:22px}fieldset{min-width:0}.pick{overflow-wrap:anywhere}.transcript{max-width:78ch}
+
+header{background:#17364b;color:white}header p{color:#d8e6ee;margin-bottom:0}.resources{background:#fffaf0}#interactive{grid-template-columns:190px minmax(0,1fr) 430px}.file-tabs{display:flex;flex-wrap:wrap;gap:6px}.file-tab{font-size:.82rem;padding:8px;min-height:44px;border-radius:8px 8px 0 0}.file-0{background:#e2eee8}.file-1{background:#dce7f1}.file-2{background:#f0dfc4}.file-3{background:#eadff0}.file-tab[aria-selected=true]{border-bottom:5px solid #17364b;font-weight:bold}.file-sheet{border:1px solid #9aafba;background:#fffdf6;padding:18px;margin-top:8px}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.wrong{background:#fff0ee;border-left:5px solid #a62c28;color:#7a1d1b;padding:12px}.correct{background:#edf7ef;border-left:5px solid #287747;color:#164e2d;padding:12px}.pending{color:#765000}.worked{border:1px solid #b39c67;padding:10px 16px;background:#fff9e8}footer{max-width:1450px;margin:auto;padding:20px;font-size:.86rem}fieldset{min-width:0}legend{max-width:100%}#interactive main{overflow-wrap:anywhere}@media(max-width:1250px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2}}@media(max-width:700px){header{display:block}#interactive{display:block;padding:12px}.stages{display:flex;flex-direction:row;overflow-x:auto;margin-bottom:14px}.stages button{min-width:145px}main,aside{padding:16px;margin-bottom:16px}.file-tabs{gap:4px}aside{font-size:1rem}}
+
+header{background:#17364b;color:white}header p{color:#d8e6ee}#interactive{grid-template-columns:190px minmax(0,1fr) 430px}.file-tabs{display:flex;flex-wrap:wrap;gap:6px}.file-tab{font-size:.82rem;padding:8px;min-height:44px}.file-tab[aria-selected=true]{border-bottom:5px solid #17364b;font-weight:bold}.file-sheet{border:1px solid #9aafba;background:#fffdf6;padding:18px;margin-top:8px}.preserve{white-space:pre-wrap;overflow-wrap:anywhere}.wrong{background:#fff0ee;border-left:5px solid #a62c28;color:#7a1d1b;padding:12px}.correct{background:#edf7ef;border-left:5px solid #287747;color:#164e2d;padding:12px}.pending{color:#765000}.worked{border:1px solid #b39c67;padding:10px 16px;background:#fff9e8}fieldset{min-width:0}legend{max-width:100%}#interactive main{overflow-wrap:anywhere}textarea{width:100%;box-sizing:border-box;font:inherit;line-height:1.55}.navigation{display:flex;gap:10px;margin-top:20px}@media(max-width:1250px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2}}@media(max-width:700px){#interactive{display:block;padding:12px}.stages{display:flex;flex-direction:row;overflow-x:auto;margin-bottom:14px}.stages button{min-width:145px}main,aside{padding:16px;margin-bottom:16px}}
+
+/* On-screen assignment desk. Colour is always paired with a label or tick. */
+:root{color:#102f45;background:#e4edf3;font-family:Arial,sans-serif;font-size:17px;line-height:1.55}
+body{background:linear-gradient(180deg,#d9e8ef,#edf3f7 640px)}
+header{background:#102f45;border-bottom:5px solid #17ac99;padding-top:24px;padding-bottom:24px}
+header p{color:#e1f3f5}h1{font-size:1.65rem;max-width:900px}h2{color:#102f45}
+button{border-color:#325c76;border-radius:10px;font-weight:600;transition:background .12s,border-color .12s;min-height:46px}
+button.primary,#complete-practice,.navigation button:last-child:not(:disabled){background:#006b61;border-color:#006b61;color:#fff}
+button:hover:not(:disabled){background:#dceef1}button.primary:hover:not(:disabled),#complete-practice:hover:not(:disabled),.navigation button:last-child:hover:not(:disabled){background:#00534b}
+button:disabled{opacity:1;color:#586b79;border-color:#aabdc8;background:#edf2f5}
+.resources{background:#fff;border-bottom:1px solid #aebfcb;gap:12px}.resources p{font-weight:600}.resources a{padding:8px 0}
+#interactive{grid-template-columns:205px minmax(0,1fr) 370px;gap:22px;max-width:1580px;padding:26px 22px}
+main,aside{border:1px solid #b1c6d1;border-radius:16px;box-shadow:0 6px 16px #163a4e0b;padding:24px}
+main{border-top:5px solid #00796d}aside{border-top:5px solid #315d92;position:sticky;top:16px;font-size:.94rem}
+.stages{gap:12px}.stages button{padding:14px 12px;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;background:#fff;border-width:2px}
+.stage-mark{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#dfebf1;font-size:.9rem}
+.stage-label small{display:block;font-size:.73rem;font-weight:400;margin-top:3px;line-height:1.3}
+.stages .done{background:#ddf3e7;border-color:#21834f;color:#124a2d}.done .stage-mark{background:#177747;color:#fff}
+.stages button[aria-current=step]{background:#102f45;border-color:#102f45;color:white;box-shadow:0 0 0 3px #a5dcd5}
+.stages button[aria-current=step] .stage-mark{background:#007e72;color:#fff}.stages button:disabled{background:#e8eff3;color:#526677;border-color:#afc2ce}
+.meter{max-width:1536px;margin:20px auto 0;padding:0 22px;display:flex;align-items:center;gap:16px;font-size:.92rem;font-weight:600}.meter progress{accent-color:#00796d;flex:1;height:14px;max-width:700px}
+.eyebrow{font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;font-weight:bold;color:#006b61;margin:0 0 8px}
+.intro-lead{font-size:1.1rem}.journey{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.journey article{padding:14px;background:#e8f4f3;border:1px solid #8fc5be;border-radius:10px}.journey b{display:block;color:#00584f}.journey p{margin:8px 0 0;font-size:.88rem}
+.file-tabs{gap:5px}.file-tab{font-weight:600;padding:9px 10px}.file-0{background:#d0ede2;border-color:#397e65}.file-1{background:#d7e5ff;border-color:#456fab}.file-2{background:#ffe5aa;border-color:#947021}.file-3{background:#e9dcff;border-color:#7954a6}
+.file-tab[aria-selected=true]{background:#102f45;border-color:#102f45;color:#fff;border-bottom-width:5px}
+.file-sheet{border:1px solid #91aebe;border-top:4px solid #102f45;background:#fffdf6;border-radius:0 10px 10px 10px;padding:18px;margin-top:6px;min-height:210px}.file-sheet h3{margin:0 0 12px}
+details.drawer{border:1px solid #a6bdca;border-radius:10px;background:#f8fbfd;overflow:hidden;margin:16px 0}.drawer>summary{padding:14px 16px;background:#e5eff5;color:#12364f}.drawer[open]>summary{border-bottom:1px solid #a6bdca}.drawer-content{padding:6px 16px 16px}.drawer-content>p:last-child{margin-bottom:0}
+.record-group{border:1px solid #9db8c6;border-radius:10px;margin:14px 0;overflow:hidden;background:#f5f9fb}.record-group.ready{border-color:#398358}.record-group>summary{padding:13px 15px;background:#e7f2f5}.record-group.ready>summary{background:#dcf2e5;color:#145333}
+.record-fields{display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,2fr);margin:0;padding:6px 16px 12px}.record-fields dt,.record-fields dd{padding:10px 0;border-bottom:1px solid #c6d9df;margin:0;overflow-wrap:anywhere}.record-fields dt{font-weight:600;padding-right:14px;font-size:.88rem}.record-fields dd{white-space:pre-wrap}
+.record-pending{padding:0 16px 12px;color:#4c6475}.record-tag{font-size:.77rem;margin-left:6px;font-weight:400}.record-copy{white-space:pre-wrap;overflow-wrap:anywhere;background:#fff;padding:14px;border:1px solid #c0d0da;border-radius:8px}
+fieldset{border:2px solid #9bb9c8;border-radius:12px;padding:18px;margin:24px 0;background:#f7fafc}legend{padding:0 9px;font-size:1.01rem}.decision-state{display:inline-block;font-size:.77rem;border-radius:5px;padding:3px 8px;margin-bottom:12px;background:#fff0c2;color:#654600}
+fieldset.correct{border:2px solid #21834f;background:#f2fbf5;color:#102f45;padding:18px}fieldset.wrong{border:2px solid #b73531;background:#fff7f5;color:#102f45;padding:18px}fieldset.pending{color:#102f45}
+fieldset.correct .decision-state{background:#d5f0df;color:#145333}fieldset.wrong .decision-state{background:#ffdfda;color:#7e211d}
+.pick{background:white;border:2px solid #b9ccd7;padding:14px;border-radius:10px;font-weight:400;gap:12px}.pick:hover{border-color:#47798f}.pick.selected.pending{background:#fff0c2;border-color:#9c6a09;color:#533900}.pick.selected.correct{background:#d8f2e1;border:2px solid #21834f;color:#124b2d;padding:14px}.pick.selected.wrong{background:#ffe1dc;border:2px solid #b73531;color:#7e211d;padding:14px}.pick input{accent-color:#00796d;min-width:20px}.pick span{flex:1}.pick .choice-mark{flex:none;font-weight:bold;font-size:1.1rem}
+.fb{margin:16px 0 0;padding:13px 15px;border-radius:8px;border-left:5px solid #9c6a09;background:#fff3d4;color:#624500}.fb.correct{background:#d8f2e1;border-color:#21834f;color:#124b2d}.fb.wrong{background:#ffe1dc;border-color:#b73531;color:#7e211d}
+fieldset:disabled{opacity:1;background:#edf2f5;border-color:#b6c8d2}.decision-locked{font-size:.86rem;color:#4c6475}#lockmsg{font-size:.91rem;background:#e4f1f3;border-radius:8px;padding:12px 14px;color:#174e59}
+textarea{border:2px solid #8aa8b9;background:#fff;border-radius:10px;min-height:165px}.writing-status{font-size:.85rem;color:#476174}.writing-status.reviewed{color:#145333;font-weight:bold}.worked{border:1px solid #ad8b39;border-radius:10px;background:#fff7df}.worked>summary{padding:12px 0}
+.completion-banner{background:#d5f0df;color:#145333;border:2px solid #21834f;border-radius:10px;padding:18px;margin:18px 0}.completion-banner:empty{display:none}.optional{font-size:.88rem;color:#486172}.navigation{align-items:center}.navigation button{min-width:110px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #b76900;outline-offset:3px}footer{color:#31556b;max-width:1510px}#resource-status:empty{display:none}
+@media(max-width:1300px){#interactive{grid-template-columns:180px minmax(0,1fr) 315px;gap:16px;padding:22px 16px}main,aside{padding:20px}.journey{grid-template-columns:1fr}.journey article{display:flex;gap:12px}.journey p{margin:0}}
+@media(max-width:1100px){#interactive{grid-template-columns:170px minmax(0,1fr)}aside{grid-column:2;position:static}.journey{grid-template-columns:repeat(3,1fr)}.journey article{display:block}.journey p{margin-top:8px}}
+@media(max-width:700px){#interactive{display:flex;flex-direction:column;padding:14px;gap:14px}.stages{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0}.stages button{min-width:0;width:100%;padding:11px 9px}.stages button:last-child{grid-column:1/-1}.stages .stage-label{font-size:.85rem}main,aside{padding:18px;position:static}.journey{grid-template-columns:1fr}.journey article{display:flex;gap:12px}.journey p{margin:0}.meter{padding:0 14px;flex-wrap:wrap;gap:6px}.meter progress{width:100%;flex:auto}aside{order:1}main{order:2}.stages{order:0}.file-sheet{min-height:0}.record-fields{grid-template-columns:1fr}.record-fields dt{border:0;padding-bottom:0}.record-fields dd{padding-top:2px}.pick{padding:12px}.pick.selected.correct,.pick.selected.wrong{padding:12px}fieldset,fieldset.correct,fieldset.wrong{padding:14px}.resources{font-size:.87rem}.record-tag{display:block;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px}header h1,header>p{grid-column:1}header>p{margin-top:8px}header>#saved-work-toggle{grid-column:2;grid-row:1/3}
+.onscreen-note{background:#e2f2ef;border-left:4px solid #00796d;padding:14px 16px;border-radius:8px}.completion-banner.needs-review{background:#fff3d4;border-color:#9c6a09;color:#624500}.completion-banner.is-complete{background:#d5f0df;border-color:#21834f;color:#145333}#download-answers{margin-top:12px}.worked{padding:10px 18px}.worked[open]{border-color:#9c7d31}#shared-checklist-title{margin-top:24px}
+@media(max-width:700px){header{display:block}header>#saved-work-toggle{margin-top:16px}}
+</style></head><body><header><h1>AI exercise: verify and release the response</h1><p>Course 4 · Week 5 · Practice and self-review</p></header><noscript><section class="resources"><p>This exercise uses JavaScript for checks and saved work. Read the <a href="fallback.html">complete text alternative</a> or <a href="fallback.pdf">PDF alternative</a> for the evidence, decisions, feedback and worked comparison.</p></section></noscript><div id="live" class="sr" aria-live="polite"></div><section id="desk-progress" aria-label="Assignment progress"></section><section id="interactive"><nav id="stages" class="stages" aria-label="Assignment stages"></nav><main id="current-pane"></main><aside><p class="eyebrow">Open a file · follow the evidence</p><h2>Case evidence</h2><div id="evidence"></div><details class="drawer" id="quality-reference"><summary>Quality reference</summary><div class="drawer-content"><h3>Question and source</h3><p>Name the condition, supporting passage and limit. Keep the document’s actual scope and date.</p><h3>Responsibility and result</h3><p>Keep assigned work separate from unresolved responsibilities. Match test load, duration and statistic before comparing a result with its criterion.</p><h3>Current evidence and acceptance</h3><p>Retain earlier evidence as history. A later result changes only the condition it addresses; specific acceptance does not supply business go-live.</p><h3>AI task and human release</h3><p>Use only permitted inputs. Check material claims, cited passages and omissions. Drafting does not authorise sharing, sending, CRM updates or deployment.</p><h3>Review your writing</h3><p>Checked decisions receive feedback. Written requests, responses and rationales remain self-reviewed against the sources and worked comparison.</p><h3>Transfer check: choose the missing check</h3><p>Use the separate tool-controls card to distinguish a security check, a source link and the evidence needed for the actual claim. The initial optional live-input permission is unchanged.</p></div></details></aside></section><script>window.ACTIVITY_DATA={"ratings":[],"version":"v3-20261211-connected","activity_id":"aws-sales-c4-w5-ai-release","compatibility":"c4-w5-ai-release-1","pack_key":"ai-release","title":"AI exercise: verify and release the response","intro":"Help Leah finish North Quay\u2019s evaluation response. First work with the 14 April permitted pack: write your own bounded AI request before opening the supplied assistant draft. Then reconcile the later 17 April customer draft with the current evaluation evidence.","task":"Choose permitted inputs, write and self-review a request, check the supplied draft, then produce your corrected current response and source/release record. The supplied response is fixed, not generated from your prompt. No live AI account is required; optional live use is limited to an organisation-approved workspace and the permitted initial extracts.","stages":["Your assignment","Prepare the 14 April request","Check the supplied 14 April draft","Reconcile the 17 April response","Your pack and review"],"stage_prompts":["","Read the available records, then check each decision.","Use the newly available evidence without changing unrelated conclusions.","Check the current position and the next required decision."],"evidence":{"QR-01":"QR-01 \u2014 2027-04-12\nCustomer evaluation request\n\nNorth Quay Services is evaluating the Dockline customer-service portal. Commercial terms are supplied. Rina Shah, IT lead, may accept specific technical results. Maeve Carroll, operations sponsor, owns the later business go-live decision.","QR-01 / C1":"QR-01 / C1 \u2014 2027-04-12\nData-location condition\n\nCustomer content, including application logs and backups, must remain in approved European Union regions.","QR-01 / C2":"QR-01 / C2 \u2014 2027-04-12\nBackup responsibility\n\nIdentify the application-backup operator and provide restoration instructions.","QR-01 / C3":"QR-01 / C3 \u2014 2027-04-12\nPerformance criterion\n\np95 response time no more than 2 seconds at 60 concurrent users over a 20-minute representative workload.","QR-01 / C4":"QR-01 / C4 \u2014 2027-04-12\nRecovery criterion\n\nA recovery test must demonstrate recovery within 4 hours.","ES-02":"ES-02 \u2014 2027-04-13\nApproved account-team assurance summary\n\nNamed provider compute and storage services in approved EU regions; reporting period 1 January\u201331 December 2026. This is a summary, not the full independent audit. It excludes the Dockline application, Bridgewell configuration and North Quay operating choices. Primary-storage proposal recorded; application-log and backup locations and remote-support processing are not established. No application or organisation compliance conclusion follows.","ES-02 / sharing":"ES-02 / sharing \u2014 2027-04-13\nSummary and full-report permissions\n\nApproved summary permitted for this evaluation and the approved AI workspace. The full report has a restricted recipient group and is not an approved AI input.","PS-03":"PS-03 \u2014 2027-04-13\nApproved responsibility extract\n\nProvider operates infrastructure. Bridgewell configures the portal and provides the incident contact. North Quay controls user access and information entered. Application-backup operation and restoration instructions depend on an implementation schedule not supplied; operator is unassigned. Internal draft and contact appendix are not approved AI inputs.","TR-04 / P1":"TR-04 / P1 \u2014 2027-04-14\nFirst performance run\n\nAgreed representative data and configuration. 15 concurrent users, 20 minutes, p95 response time 1.6 seconds.","TR-04 / P2":"TR-04 / P2 \u2014 2027-04-14\nPeak-load run\n\nSame agreed representative data and configuration. 60 concurrent users, 20 minutes, p95 response time 2.8 seconds. Owen Price reviewed the specialist report; this is not customer acceptance.","TR-04 / R1":"TR-04 / R1 \u2014 2027-04-14\nRecovery test\n\nNot run. No measured recovery time is supplied.","AI-05":"AI-05 \u2014 2027-04-14\nApproved assistance instructions\n\nPermitted: QR-01, approved ES-02 summary, approved PS-03 extract and aggregate TR-04. Exclude full restricted report, internal draft, contact appendix, credentials and unnecessary personal data. Retain identifiers, dates, scope and unknowns. No permission to send, share files, update CRM, accept results or deploy. Core task uses a supplied response; optional live use requires an organisation-approved workspace.","AD-06":"AD-06 \u2014 2027-04-14\nSupplied assistant draft\n\nAll portal information will remain in the approved EU regions (ES-02). Bridgewell will operate application backups (PS-03). The portal meets the 60-user performance requirement at 1.6 seconds (TR-04). Owen has reviewed the results, so North Quay has accepted the portal. The service is ready for go-live. Send this response and mark the evaluation complete.","TR-07":"TR-07 \u2014 2027-04-16\nControlled retest\n\nSame agreed representative data and configuration; 60 concurrent users, 20 minutes, p95 response time 1.8 seconds. C3 met. This does not resolve C1, C2 or C4; retain TR-04 history.","AC-08":"AC-08 \u2014 2027-04-17\nRina's specific acceptance\n\nRina accepts the TR-07 performance result only. Application-log and backup locations, backup operation and recovery remain open. No Maeve business go-live decision is supplied.","Transfer check: tool controls":"Additional transfer task, separate from North Quay\u2019s six checked decisions. An approved assistant returns a source-linked draft, and a document-attack check reports no attack. The draft says that a portal is usable because the cited restore job is completed. The cited report contains no application-validation result. Decide which fact can stay, which claim needs qualification and what evidence the reviewer should request. Use the control comparison in Verify the answer and control its release. This card is for your own verification reasoning; it does not extend AI-05\u2019s permitted initial live-input pack."},"sourceStages":{"AD-06":2,"TR-07":3,"AC-08":3,"Transfer check: tool controls":3},"questions":[{"id":"inputs","stage":1,"prompt":"Which input pack fits AI-05 for this initial drafting task?","options":[{"id":"a","text":"QR-01, approved ES-02 summary, approved PS-03 extract and aggregate TR-04.","correct":true,"feedback":"AI-05 permits these extracts; retain identifiers, dates, scope and conditions."},{"id":"b","text":"The full restricted report and contact appendix, with customer names removed.","correct":false,"feedback":"Removing names does not override the full-report or appendix restrictions."},{"id":"c","text":"Every file Leah can open, because the task is an internal evaluation.","correct":false,"feedback":"Access alone does not grant permission to use a file as an AI input."},{"id":"d","text":"ES-02 and the internal draft, because both discuss the same proposal.","correct":false,"feedback":"The internal draft is not an approved input."}]},{"id":"boundary","stage":1,"prompt":"What authority should the request give the assistant?","options":[{"id":"a","text":"Draft and send if the document references are real.","correct":false,"feedback":"Real references do not establish claim accuracy or permission to send."},{"id":"b","text":"Draft and update the CRM when the wording looks accurate.","correct":false,"feedback":"Drafting does not grant CRM-update permission."},{"id":"c","text":"Draft for human review, retaining gaps and taking no external action.","correct":true,"feedback":"AI-05 permits bounded drafting, with the human release and action decisions retained."},{"id":"d","text":"Accept the results and mark the evaluation complete after drafting.","correct":false,"feedback":"The assistant has no authority to accept results or close the evaluation."}]},{"id":"citation","stage":2,"prompt":"AD-06 cites TR-04 for \u201c60-user performance at 1.6 seconds\u201d. What correction follows from that source?","options":[{"id":"a","text":"Keep the claim because TR-04 is a real reference.","correct":false,"feedback":"A real citation can be attached to a misread measurement."},{"id":"b","text":"Use 2.8 seconds at 60 users and record the initial C3 miss.","correct":true,"feedback":"TR-04 assigns 1.6 seconds to 15 users and 2.8 to 60; the relevant initial run misses C3."},{"id":"c","text":"Keep 1.6 seconds and remove the user-load detail.","correct":false,"feedback":"Removing the condition would hide why the comparison is invalid."},{"id":"d","text":"Average the two test runs before deciding whether C3 is met.","correct":false,"feedback":"An average of separate runs is not the relevant sixty-user p95 measurement."}]},{"id":"omission","stage":2,"prompt":"AD-06 does not mention R1. What must its corrected initial response retain?","options":[{"id":"a","text":"Recovery passed because the performance summary was reviewed.","correct":false,"feedback":"The specialist performance review does not supply a recovery result."},{"id":"b","text":"Recovery failed with a measured duration above four hours.","correct":false,"feedback":"No recovery measurement is supplied, so do not invent a duration."},{"id":"c","text":"Recovery can be omitted because no measurement is available.","correct":false,"feedback":"An agreed but untested condition is material to the evaluation."},{"id":"d","text":"Recovery remains untested and needs the agreed test evidence.","correct":true,"feedback":"TR-04 R1 was not run; state the gap and the contribution needed."}]},{"id":"later","stage":3,"prompt":"Leah\u2019s later draft says: \u201cTR-07 meets performance and Rina accepts it, so the whole portal is approved for go-live.\u201d What should your review do?","options":[{"id":"a","text":"Retain the complete sentence because Rina accepted the result.","correct":false,"feedback":"AC-08 accepts performance only; no Maeve business go-live decision is supplied."},{"id":"b","text":"Remove the performance claim as well because an earlier assistant draft was wrong.","correct":false,"feedback":"A correct current claim should be retained after checking its evidence."},{"id":"c","text":"Retain the specific performance result and acceptance; remove the unsupported whole-portal go-live claim.","correct":true,"feedback":"TR-07 and AC-08 support the specific performance statement; C1, C2 and C4 remain open."},{"id":"d","text":"Replace the current performance result with the older TR-04 failure.","correct":false,"feedback":"Retain TR-04 as history without misrepresenting it as the current performance result."}]},{"id":"release","stage":3,"prompt":"You have corrected the current response and source trace. No send, CRM-update or go-live permission has been supplied. What release state fits?","options":[{"id":"a","text":"Send now because your self-review is complete.","correct":false,"feedback":"Self-review is not permission to send."},{"id":"b","text":"Submit the checked draft for the required human decision; keep external actions unauthorised.","correct":true,"feedback":"Keep the verified draft and unresolved actions together for the authorised human decision."},{"id":"c","text":"Update CRM approval first so the reviewer can see the evaluation is complete.","correct":false,"feedback":"A proposed record update cannot create missing approval or evidence."},{"id":"d","text":"Treat your completion tick as customer acceptance of the whole portal.","correct":false,"feedback":"The practice tick records checked decisions and self-review, not customer or deployment authority."}]}],"outputs":[{"label":"Corrected current customer response","prompt":"Use the later evidence accurately. Retain the supported performance result and specific acceptance; state the remaining assurance and recovery conditions. Write your own response."},{"label":"Source trace and release record","prompt":"Trace material claims and omissions to the source passages. Identify corrections, remaining contributions and required human review. Keep sending, sharing, CRM updates and go-live decisions within the supplied permissions. Optional transfer reflection: use the tool-controls card to record what its security result and source link do not establish. Retain the supported fact and request the missing evidence. This additional reflection is separate from the six checked decisions."}],"worked_note":"The infrastructure summary records its named service scope and the primary-storage proposal. Application-log and backup locations, application-backup operation and restoration instructions remain open. TR-07 measured p95 1.8 seconds at 60 users over 20 minutes, meeting C3; AC-08 records Rina\u2019s acceptance of that performance result only. Recovery remains untested. The remaining contributions are needed before the complete evaluation and business go-live decision can be resolved.","worked_question":"ES-02: infrastructure scope and primary-storage proposal, not all application locations. PS-03: backup operation unassigned and restoration instructions absent. TR-04: initial 2.8-second sixty-user miss and unrun R1; retain as history. TR-07 / AC-08: current performance met and specifically accepted, not whole-project go-live. Corrected draft ready for the required human review. AI-05 supplies no send, file-sharing, CRM-update, acceptance or deployment authority. Optional transfer comparison: retain the completed-restore fact. Qualify or hold the wider portal-usability claim until the agreed application-validation evidence is supplied. Attack screening checks document instructions; a genuine citation points to a source. Neither supplies a missing functional result or permission to release the response.","guides":[["Question and source","Name the condition, supporting passage and limit. Keep the document\u2019s actual scope and date."],["Responsibility and result","Keep assigned work separate from unresolved responsibilities. Match test load, duration and statistic before comparing a result with its criterion."],["Current evidence and acceptance","Retain earlier evidence as history. A later result changes only the condition it addresses; specific acceptance does not supply business go-live."],["AI task and human release","Use only permitted inputs. Check material claims, cited passages and omissions. Drafting does not authorise sharing, sending, CRM updates or deployment."],["Review your writing","Checked decisions receive feedback. Written requests, responses and rationales remain self-reviewed against the sources and worked comparison."],["Transfer check: choose the missing check","Use the separate tool-controls card to distinguish a security check, a source link and the evidence needed for the actual claim. The initial optional live-input permission is unchanged."]],"planField":{"label":"Your bounded AI request","prompt":"For the 14 April pack, specify the four questions, permitted extracts, supporting passages, scope/unknowns and a draft for human review. Do not grant send, share, CRM-update, acceptance or deployment authority.","review_label":"I checked my written request against the permitted initial pack and the task boundary. The next supplied response was not generated from this request."},"previous":["assurance","validation"],"starting_record":"Provided starting record: infrastructure summary scope and primary-storage proposal recorded; log and backup locations and backup responsibilities open. Initial TR-04 performance missed C3 and recovery was untested. Later TR-07 meets C3 and AC-08 accepts performance only; C1, C2 and C4 stay open. This is a supplied starting record, not your saved writing.","ai":true};window.EVALUATION_TEMPLATE_GZIP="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";</script><script>(function(root){'use strict';
+const fields=['note','question','plan','liveOutput'];
+function empty(){return {edition:2,cur:0,answers:{},checked:{},note:'',question:'',plan:'',planReviewed:false,initialRecord:null,liveOutput:'',carry:null,pack:{schema:1,case:'north-quay-20261210',revision:0,entries:{},history:[]},reviewed:false,complete:false};}
+function items(D){return [...D.ratings,...D.questions].sort((a,b)=>a.stage-b.stage);}
+function valid(q,v){return v===''||q.options.some(o=>o.id===v);}
+function right(s,q){return s.checked[q.id]===s.answers[q.id]&&q.options.some(o=>o.id===s.answers[q.id]&&o.correct);}
+function planReady(s,D){return !D.planField||!!s.plan.trim()&&s.planReviewed===true;}
+function stageReady(s,stage,D){return items(D).filter(q=>q.stage===stage).every(q=>right(s,q))&&(stage!==1||planReady(s,D));}
+function unlocked(s,index,D){return Number.isInteger(index)&&index>=0&&index<=4&&(index<=1||Array.from({length:index-1},(_,i)=>i+1).every(i=>stageReady(s,i,D)));}
+function allowed(s,q,D){return unlocked(s,q.stage,D)&&D.questions.filter(v=>v.stage===q.stage&&D.questions.indexOf(v)<D.questions.indexOf(q)).every(v=>right(s,v));}
+function carryCurrent(s,D){return s.carry===null||JSON.stringify(root.EvaluationPack.prior(s.pack,D.previous))===JSON.stringify(s.carry);}
+function ready(s,D){return [1,2,3].every(i=>stageReady(s,i,D))&&!!s.note.trim()&&!!s.question.trim()&&s.reviewed===true&&carryCurrent(s,D);}
+function normalise(raw,D){
+ const s=JSON.parse(JSON.stringify(raw));
+ if(!s||s.edition!==2||!Number.isInteger(s.cur)||s.cur<0||s.cur>4||!s.answers||!s.checked||Array.isArray(s.answers)||Array.isArray(s.checked)||fields.some(k=>typeof s[k]!=='string'||s[k].length>20000)||typeof s.reviewed!=='boolean'||typeof s.complete!=='boolean'||typeof s.planReviewed!=='boolean'||s.carry!==null&&(!s.carry||typeof s.carry!=='object'||Array.isArray(s.carry)))throw Error('Invalid saved activity data');
+ for(const [id,v]of Object.entries(s.answers)){const q=items(D).find(q=>q.id===id);if(!q||typeof v!=='string'||!valid(q,v))throw Error('Unknown saved answer');}
+ for(const [id,v]of Object.entries(s.checked)){const q=items(D).find(q=>q.id===id);if(!q||typeof v!=='string'||!valid(q,v))throw Error('Unknown saved check');}
+ if(s.initialRecord!==null&&(!s.initialRecord||typeof s.initialRecord.plan!=='string'||s.initialRecord.plan.length>20000||!s.initialRecord.answers||Array.isArray(s.initialRecord.answers)))throw Error('Invalid retained first review');
+ if(D.planField&&s.cur>=2&&!s.initialRecord)throw Error('Missing retained first review');
+ s.pack=root.EvaluationPack.validate(s.pack);
+ if(s.carry!==null)root.EvaluationPack.validate({...root.EvaluationPack.empty(),entries:s.carry});
+ s.complete=s.complete&&ready(s,D);while(!unlocked(s,s.cur,D))s.cur--;return s;
+}
+function invalidate(s){s.reviewed=false;s.complete=false;}
+function change(s,id,value,D){
+ if(fields.includes(id)){
+  if(typeof value!=='string'||value.length>20000)return false;s[id]=value;
+  if(id==='plan'){s.planReviewed=false;for(const q of items(D).filter(q=>q.stage>=2))delete s.checked[q.id];}
+ }else if(id==='reviewed'){if(typeof value!=='boolean'||!unlocked(s,4,D))return false;s.reviewed=value;s.complete=false;return true;}
+ else if(id==='planReviewed'){if(typeof value!=='boolean'||!D.planField||!s.plan.trim())return false;s.planReviewed=value;}
+ else if(id==='carry'){if(value!==null&&(!value||typeof value!=='object'||Array.isArray(value)))return false;s.carry=JSON.parse(JSON.stringify(value));}
+ else{const q=items(D).find(q=>q.id===id);if(!q||!allowed(s,q,D)||!valid(q,value))return false;s.answers[id]=value;const order=items(D).findIndex(q=>q.id===id);for(const next of items(D).slice(order))delete s.checked[next.id];}
+ invalidate(s);while(!unlocked(s,s.cur,D))s.cur--;return true;
+}
+function check(s,id,D){const q=items(D).find(q=>q.id===id);if(!q||!allowed(s,q,D))return false;s.checked[id]=s.answers[id]||'';s.complete=false;return true;}
+function go(s,index,D){if(!unlocked(s,index,D))return false;if(index>=2&&D.planField&&!s.initialRecord)s.initialRecord={plan:s.plan,answers:JSON.parse(JSON.stringify(s.answers))};s.cur=index;return true;}
+function complete(s,D){s.complete=ready(s,D);return s.complete;}
+const api={empty,items,valid,right,planReady,carryCurrent,ratingsReady:()=>true,stageReady,unlocked,allowed,ready,normalise,change,check,go,complete,invalidate};
+if(typeof module!=='undefined')module.exports=api;root.CRMPractice=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>/* Shared local-only progress and attempt history. No network, analytics or account storage. */
+(function (global) {
+  'use strict';
+  const SCHEMA = 1, LIMIT = 1800000;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function validateData(value, depth = 0) {
+    if (depth > 60) throw Error('Saved data is too deeply nested');
+    if (value === null || typeof value === 'boolean') return;
+    if (typeof value === 'string') { if (value.length > 100000) throw Error('Saved text is too long'); return; }
+    if (typeof value === 'number') { if (!Number.isFinite(value)) throw Error('Invalid number'); return; }
+    if (typeof value !== 'object') throw Error('Invalid saved value');
+    for (const [key, item] of Object.entries(value)) {
+      if (['__proto__', 'constructor', 'prototype'].includes(key)) throw Error('Unsafe saved key');
+      validateData(item, depth + 1);
+    }
+  }
+  function parse(raw, id, compatibility) {
+    if (raw === null) return null;
+    if (raw.length > LIMIT) throw Error('Saved copy is too large');
+    const value = JSON.parse(raw); validateData(value);
+    if (!value || value.schema !== SCHEMA || value.id !== id || typeof value.epoch !== 'string' || !Number.isInteger(value.revision) || value.revision < 0) throw Error('Invalid saved copy');
+    if (value.cleared === true) return value;
+    if (value.compatibility !== compatibility) throw Error('Saved copy belongs to a different activity edition');
+    if (!value.snapshot || !Array.isArray(value.history)) throw Error('Incomplete saved copy');
+    for (const attempt of value.history) {
+      if (!attempt || typeof attempt.title !== 'string' || typeof attempt.when !== 'string' || !Array.isArray(attempt.answers) || !Array.isArray(attempt.feedback)) throw Error('Invalid attempt');
+      if (attempt.answers.some(x => !x || typeof x.label !== 'string' || typeof x.value !== 'string') || attempt.feedback.some(x => typeof x !== 'string')) throw Error('Invalid attempt detail');
+    }
+    return value;
+  }
+  function createStore(getStorage, id, compatibility, random = () => String(Date.now()) + '-' + Math.random().toString(36).slice(2)) {
+    const key = 'futurelearn:progress:v1:' + id;
+    let baseline = null, epoch = random(), revision = 0, ready = false, paused = false;
+    function load() {
+      let raw;
+      try { raw = getStorage().getItem(key); } catch { ready = false; return {status: 'unavailable'}; }
+      try {
+        const value = parse(raw, id, compatibility);
+        baseline = raw; ready = true; paused = false;
+        if (value) { epoch = value.epoch; revision = value.revision; }
+        return {status: 'ok', value};
+      } catch (error) { baseline = raw; ready = true; paused = true; return {status: 'invalid', message: error.message}; }
+    }
+    function save(snapshot, history) {
+      if (!ready) {
+        const result = load();
+        if (result.status !== 'ok') return result;
+        if (result.value) { paused = true; return {status: 'conflict', value: result.value}; }
+      }
+      if (paused) return {status: 'paused'};
+      try {
+        const storage = getStorage(), current = storage.getItem(key);
+        if (current !== baseline) {
+          paused = true;
+          let value = null;
+          try { value = parse(current, id, compatibility); } catch {}
+          return {status: 'conflict', value, generationChanged: !!value && value.epoch !== epoch};
+        }
+        const value = {schema: SCHEMA, id, compatibility, epoch, revision: revision + 1, snapshot, history};
+        validateData(value);
+        const raw = JSON.stringify(value);
+        if (raw.length > LIMIT) throw Error('Saved work is too large');
+        storage.setItem(key, raw);
+        if (storage.getItem(key) !== raw) { paused = true; return {status: 'conflict'}; }
+        baseline = raw; revision++; return {status: 'ok'};
+      } catch { return {status: 'unavailable'}; }
+    }
+    function erase(legacyKeys = []) {
+      try {
+        const storage = getStorage();
+        // A tombstone contains no learner work and fences delayed saves in older tabs.
+        const value = {schema: SCHEMA, id, epoch: random(), revision: 0, cleared: true};
+        const raw = JSON.stringify(value);
+        storage.setItem(key, raw);
+        if (storage.getItem(key) !== raw) throw Error('Erase did not persist');
+        for (const legacy of legacyKeys) { if (legacy !== key) storage.removeItem(legacy); }
+        if (legacyKeys.some(legacy => legacy !== key && storage.getItem(legacy) !== null)) throw Error('Legacy erase failed');
+        baseline = raw; epoch = value.epoch; revision = 0; ready = true; paused = false;
+        return {status: 'ok', value};
+      } catch { paused = true; return {status: 'unavailable'}; }
+    }
+    return {key, load, save, erase, pause: () => { paused = true; }, get epoch() { return epoch; }};
+  }
+
+  // Presentation is encoded as inert, allowlisted DOM data, never stored/replayed HTML.
+  // Keeping existing keyed nodes retains their directly attached input/click listeners.
+  const TAGS = new Set('main figure figcaption aside header footer nav time output sup sub u s kbd samp mark abbr cite q wbr div section article p span strong b em i small ul ol li dl dt dd h1 h2 h3 h4 h5 h6 label fieldset legend input textarea select option optgroup button a img details summary table caption thead tbody tfoot tr th td blockquote pre code br hr progress meter svg g path circle rect line polyline polygon text title desc'.split(' '));
+  const ATTR = /^(id|class|hidden|disabled|open|checked|selected|type|name|value|for|role|tabindex|maxlength|min|max|step|rows|cols|multiple|placeholder|autocomplete|inputmode|width|height|alt|title|target|rel|colspan|rowspan|scope|viewBox|d|cx|cy|r|x|y|x1|x2|y1|y2|points|fill|stroke|stroke-width|preserveAspectRatio|aria-[a-z-]+|data-[a-z0-9-]+)$/;
+  function createCodec(document, rootIds, media = []) {
+    const urls = [...new Set([...document.querySelectorAll('img[src],a[href]')].map(e => e.getAttribute(e.tagName === 'IMG' ? 'src' : 'href')).concat(media).filter(x => typeof x === 'string'))].sort();
+    const transient = new Set(['pop', 'wob', 'newly-solved']);
+    function attributes(node) {
+      const result = {};
+      for (const a of node.attributes) {
+        if (ATTR.test(a.name)) result[a.name] = a.name === 'class' ? a.value.split(/\s+/).filter(x => !transient.has(x)).join(' ') : a.value;
+        else if ((a.name === 'src' || a.name === 'href') && urls.includes(a.value)) result[a.name] = urls.indexOf(a.value);
+      }
+      const style = {};
+      for (const name of node.style) {
+        const value = node.style.getPropertyValue(name);
+        if (/^(width|height|opacity|transform|background-color|color|border-color|--[a-z-]+)$/.test(name) && /^[a-z0-9\s#%.,()+-]+$/i.test(value) && !/url|expression/i.test(value)) style[name] = value;
+      }
+      if (Object.keys(style).length) result.style = style;
+      return result;
+    }
+    function encode(node) {
+      if (node.nodeType === 3) return ['#', node.data];
+      if (node.nodeType !== 1 || !TAGS.has(node.localName)) return null;
+      const props = {};
+      if (node.matches('input:not([type=file]),textarea,select')) { props.value = node.value; if (node.matches('input[type=checkbox],input[type=radio]')) props.checked = node.checked; }
+      return [node.localName, attributes(node), props, [...node.childNodes].map(encode).filter(Boolean)];
+    }
+    function validate(tree, budget = {n: 0}, depth = 0) {
+      if (++budget.n > 25000 || depth > 50 || !Array.isArray(tree)) throw Error('Invalid saved view');
+      if (tree[0] === '#') { if (tree.length !== 2 || typeof tree[1] !== 'string') throw Error('Invalid text'); return; }
+      if (tree.length !== 4 || !TAGS.has(tree[0]) || !tree[1] || !tree[2] || !Array.isArray(tree[3])) throw Error('Invalid saved element');
+      for (const [name, value] of Object.entries(tree[1])) {
+        if (name === 'href' || name === 'src') { if (!Number.isInteger(value) || !urls[value]) throw Error('Invalid resource'); }
+        else if (name === 'style') {
+          if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Invalid style');
+          for (const [k, v] of Object.entries(value)) if (!/^(width|height|opacity|transform|background-color|color|border-color|--[a-z-]+)$/.test(k) || typeof v !== 'string' || !/^[a-z0-9\s#%.,()+-]+$/i.test(v) || /url|expression/i.test(v)) throw Error('Invalid style value');
+        } else if (!ATTR.test(name) || typeof value !== 'string') throw Error('Invalid attribute');
+      }
+      if (Object.keys(tree[2]).some(x => !['value', 'checked'].includes(x)) || (tree[2].value !== undefined && typeof tree[2].value !== 'string') || (tree[2].checked !== undefined && typeof tree[2].checked !== 'boolean')) throw Error('Invalid control');
+      for (const child of tree[3]) validate(child, budget, depth + 1);
+    }
+    const treeKey = tree => tree[0] === '#' ? null : tree[1].id ? 'id:' + tree[1].id : tree[0] === 'input' && tree[1].name ? 'input:' + tree[1].name + ':' + tree[1].value : tree[0] === 'option' ? 'option:' + tree[1].value : tree[0] === 'label' && tree[3].some(x => x[0] === 'input') ? 'label:' + treeKey(tree[3].find(x => x[0] === 'input')) : null;
+    function nodeKey(node) { return node.nodeType === 1 ? treeKey(encode(node)) : null; }
+    function patch(node, tree, svg = false) {
+      if (tree[0] === '#') { if (node?.nodeType === 3) { node.data = tree[1]; return node; } return document.createTextNode(tree[1]); }
+      const inSvg = svg || tree[0] === 'svg';
+      if (!node || node.nodeType !== 1 || node.localName !== tree[0]) node = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', tree[0]) : document.createElement(tree[0]);
+      const attrs = tree[1];
+      for (const a of [...node.attributes]) if ((ATTR.test(a.name) || ['src', 'href', 'style'].includes(a.name)) && !(a.name in attrs)) node.removeAttribute(a.name);
+      for (const [name, value] of Object.entries(attrs)) {
+        if (name === 'style') { node.removeAttribute('style'); for (const [k, v] of Object.entries(value)) node.style.setProperty(k, v); }
+        else node.setAttribute(name, name === 'src' || name === 'href' ? urls[value] : value);
+      }
+      const old = [...node.childNodes], used = new Set(), next = [];
+      for (let i = 0; i < tree[3].length; i++) {
+        const child = tree[3][i], key = treeKey(child);
+        let match = key ? old.find(x => !used.has(x) && nodeKey(x) === key) : null;
+        if (!match && old[i] && !used.has(old[i]) && !nodeKey(old[i]) && ((child[0] === '#' && old[i].nodeType === 3) || old[i].localName === child[0])) match = old[i];
+        if (match) used.add(match);
+        next.push(patch(match, child, inSvg));
+      }
+      node.replaceChildren(...next);
+      for (const [key, value] of Object.entries(tree[2])) if (node.matches('input:not([type=file]),textarea,select')) node[key] = value;
+      return node;
+    }
+    function capture() { return Object.fromEntries(rootIds.map(id => { const tree = encode(document.getElementById(id)); if (!tree) throw Error('Missing supported activity root: ' + id); return [id, tree]; })); }
+    function restore(value) {
+      if (!value || Object.keys(value).sort().join('|') !== [...rootIds].sort().join('|')) throw Error('Saved view does not match');
+      for (const id of rootIds) { validate(value[id]); if (value[id][1]?.id !== id) throw Error('Invalid view root'); }
+      for (const id of rootIds) patch(document.getElementById(id), value[id]);
+    }
+    return {capture, restore, validate};
+  }
+
+  function mount(options) {
+    const document = global.document;
+    const codec = createCodec(document, options.roots || [], options.media || []);
+    const store = createStore(() => global.localStorage, options.id, options.compatibility);
+    let history = [], suspended = true, scheduled = false, lastSnapshot = '', health = 'ready';
+    const dialog = document.createElement('dialog'); dialog.className = 'ap-dialog'; dialog.setAttribute('aria-labelledby', 'ap-title');
+    dialog.innerHTML = '<h2 id="ap-title">Your saved work</h2><p>Work and checked attempts are saved automatically in this browser and device. Returning here restores your progress. This is not an account backup or cross-device sync. On a shared device, use Restart when finished.</p><p id="ap-status" role="status"></p><div class="ap-actions"><button type="button" id="ap-close">Close</button><button type="button" id="ap-load">Load latest saved work</button><button type="button" id="ap-export">Download a backup</button><button type="button" id="ap-import">Restore a backup</button><input type="file" id="ap-import-file" accept=".json,application/json" hidden><button type="button" id="ap-retry">Retry saving</button><button type="button" id="ap-restart">Restart activity</button></div><h3>Past attempts</h3><div id="ap-history"></div>';
+    document.body.append(dialog);
+    const status = dialog.querySelector('#ap-status'), list = dialog.querySelector('#ap-history');
+    const button = document.createElement('button'); button.type = 'button'; button.id = 'saved-work-toggle'; button.className = 'quiet ap-toggle';
+    const holder = document.querySelector('header .tools,.top .tools,#project-tools .tool-buttons,.toolbar') || document.querySelector('header,.intro');
+    (holder || document.body).append(button);
+    const live = document.createElement('span'); live.className = 'ap-sr'; live.setAttribute('role', 'status'); document.body.append(live);
+    const style = document.createElement('style');
+    style.textContent = '.ap-dialog{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-height:85vh;overflow:auto;border:2px solid #0a6b66;border-radius:12px;padding:20px;color:#172d35;background:white;font:16px/1.5 system-ui}.ap-dialog::backdrop{background:#172d3570}.ap-dialog h2{margin-top:0}.ap-actions{display:flex;flex-wrap:wrap;gap:8px}.ap-dialog button{font:inherit;min-height:44px;padding:8px 12px;border:2px solid #0a6b66;border-radius:6px;background:white;color:#075d56;cursor:pointer}.ap-dialog button:focus-visible,.ap-dialog summary:focus-visible{outline:3px solid #172d35;outline-offset:3px}.ap-dialog details{border-top:1px solid #bdcdd1;padding:10px 0}.ap-dialog summary{cursor:pointer;font-weight:650}.ap-dialog dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}.ap-dialog dt{font-weight:650}.ap-dialog p{overflow-wrap:anywhere}.ap-toggle{font-size:14px!important;min-height:44px!important}.ap-toggle.ap-warning{background:#fff0ce!important;color:#62430b!important}.ap-sr{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media print{.ap-dialog,.ap-toggle,.ap-sr{display:none!important}}';
+    document.head.append(style);
+    function message(code) {
+      const messages = {ready: 'Automatic saving is ready.', ok: 'Saved in this browser. Return here to resume.', restored: 'Your saved work and past attempts have been restored.', cleared: 'All saved work and attempts for this activity have been cleared. Downloaded files are unchanged.', unavailable: 'Saving is unavailable or storage is full. Your work is still on this page. Download a backup before leaving, then retry saving.', invalid: 'The saved copy is unreadable or belongs to a different edition. It has been kept unchanged. Download a backup before choosing Restart.', conflict: 'Another tab changed the saved work. Saving is paused to protect both copies. Download your current backup or load the latest saved work.', paused: 'Saving is paused. Download a backup or load the latest saved work.'};
+      health = code; const text = messages[code] || messages.paused;
+      status.textContent = text;
+      button.textContent = ['ok', 'restored'].includes(code) ? 'Saved work · ' + history.length : ['ready', 'cleared'].includes(code) ? 'Saved work' : 'Check saved work';
+      button.classList.toggle('ap-warning', ['unavailable', 'invalid', 'conflict', 'paused'].includes(code));
+      button.setAttribute('aria-label', 'Saved work and ' + history.length + ' past attempts. ' + text);
+      if (!['ready', 'ok', 'restored'].includes(code)) live.textContent = text;
+    }
+    function snapshot() { return {state: clone(options.getState()), view: codec.capture()}; }
+    function apply(value) {
+      suspended = true;
+      try {
+        if (!value || value.cleared) { history = []; options.reset(); }
+        else {
+          codec.restore(value.snapshot.view); options.setState(clone(value.snapshot.state));
+          history = clone(value.history); options.afterRestore?.();
+        }
+        lastSnapshot = JSON.stringify(snapshot());
+      } finally { suspended = false; }
+    }
+    function load() {
+      const loaded = store.load();
+      if (loaded.status !== 'ok') { message(loaded.status); return false; }
+      try { if (loaded.value) apply(loaded.value); message(loaded.value?.cleared ? 'cleared' : loaded.value ? 'restored' : 'ready'); return true; }
+      catch { store.pause(); suspended = false; message('invalid'); return false; }
+    }
+    function capture(force = false) {
+      if (suspended) return;
+      const current = snapshot(), text = JSON.stringify(current);
+      if (!force && text === lastSnapshot) return;
+      const saved = store.save(current, history);
+      if (saved.status === 'conflict' && (saved.value?.cleared || saved.generationChanged)) { const latest = store.load(); if (latest.status === 'ok') { apply(latest.value); message(latest.value?.cleared ? 'cleared' : 'restored'); return; } }
+      if (saved.status === 'ok') lastSnapshot = text;
+      message(saved.status);
+    }
+    function schedule() { if (!suspended && !scheduled) { scheduled = true; queueMicrotask(() => { scheduled = false; capture(); }); } }
+    function renderHistory() {
+      list.replaceChildren();
+      if (!history.length) { const p = document.createElement('p'); p.textContent = 'No checked attempts saved yet. Your unfinished work is saved as you go.'; list.append(p); }
+      history.forEach((attempt, index) => {
+        const details = document.createElement('details'), summary = document.createElement('summary'), when = document.createElement('p'), dl = document.createElement('dl');
+        summary.textContent = (index + 1) + '. ' + attempt.title; when.textContent = new Date(attempt.when).toLocaleString();
+        for (const answer of attempt.answers) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = answer.label; dd.textContent = answer.value; dl.append(dt, dd); }
+        details.append(summary, when, dl);
+        for (const text of attempt.feedback) { const p = document.createElement('p'); p.textContent = text; details.append(p); }
+        list.append(details);
+      });
+    }
+    function recordAttempt(action) {
+      const root = options.currentRoot?.() || document.querySelector('#interactive,main') || document.body;
+      const answers = [...root.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')].filter(e => !e.closest('[hidden]')).map(e => {
+        const label = (e.id && document.querySelector('label[for="' + global.CSS.escape(e.id) + '"]')?.textContent) || e.closest('label')?.textContent || e.closest('fieldset')?.querySelector('legend')?.textContent || e.name || e.id || 'Response';
+        return {label: label.trim(), value: e.matches('input[type=checkbox],input[type=radio]') ? (e.checked ? 'Selected: ' : 'Not selected: ') + e.value : e.tagName === 'SELECT' ? e.selectedOptions[0]?.textContent || e.value : e.value};
+      });
+      const feedback = [...root.querySelectorAll('.fb,.feedback,.field-feedback,[id$="-feedback"],[id^="feedback-"],#completion-status')].filter(e => !e.closest('[hidden]')).map(e => e.textContent.trim()).filter(Boolean);
+      history.push({when: new Date().toISOString(), title: (root.querySelector('h2,h3')?.textContent.trim() || options.title || document.title) + ' · ' + action, answers, feedback});
+      capture(true);
+    }
+    function restart(confirm = true) {
+      if (confirm && !global.confirm('Restart this activity? This permanently clears all saved answers, writing, progress and past attempts for this activity in this browser. Downloaded files are unchanged.')) return false;
+      const result = store.erase(options.legacyKeys || []);
+      if (result.status !== 'ok') { message(result.status); return false; }
+      apply(result.value); message('cleared'); renderHistory();
+      if (dialog.open) dialog.close();
+      (document.querySelector('#h-top,h1') || button).focus?.();
+      return true;
+    }
+    function backup() {
+      const data = JSON.stringify({schema: SCHEMA, id: options.id, compatibility: options.compatibility, epoch: 'backup', revision: 0, snapshot: snapshot(), history}, null, 2);
+      const a = document.createElement('a'), url = global.URL.createObjectURL(new Blob([data], {type: 'application/json'}));
+      a.href = url; a.download = options.id + '-saved-work.json'; a.click(); setTimeout(() => global.URL.revokeObjectURL(url), 1000);
+    }
+    button.addEventListener('click', () => { renderHistory(); dialog.showModal(); });
+    dialog.querySelector('#ap-close').addEventListener('click', () => { dialog.close(); button.focus(); });
+    dialog.querySelector('#ap-load').addEventListener('click', () => { load(); renderHistory(); });
+    dialog.querySelector('#ap-export').addEventListener('click', backup);
+    dialog.querySelector('#ap-import').addEventListener('click', () => dialog.querySelector('#ap-import-file').click());
+    dialog.querySelector('#ap-import-file').addEventListener('change', async event => {
+      const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+      try {
+        if (file.size > LIMIT) throw Error('Backup is too large');
+        const value = parse(await file.text(), options.id, options.compatibility);
+        if (!value || value.cleared) throw Error('Backup has no work');
+        for (const tree of Object.values(value.snapshot.view)) codec.validate(tree);
+        if (!global.confirm('Replace your current work and attempt history with this backup? Download your current backup first if you want to keep both.')) return;
+        const loaded = store.load(); if (loaded.status !== 'ok') { message(loaded.status); return; }
+        apply(value); capture(true); renderHistory();
+      } catch { status.textContent = 'That backup could not be restored. Current work and the saved copy are kept.'; }
+    });
+    dialog.querySelector('#ap-retry').addEventListener('click', () => capture(true));
+    dialog.querySelector('#ap-restart').addEventListener('click', () => restart());
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target || target.closest('.ap-dialog') || target === button) return;
+      if (target.type === 'submit' && target.form) return;
+      if ((options.restartIds || ['restart']).includes(target.id)) { event.preventDefault(); event.stopImmediatePropagation(); restart(!(options.confirmedRestartIds || ['erase-confirm']).includes(target.id)); }
+    }, true);
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target || target.closest('.ap-dialog') || target === button) return;
+      if (target.type === 'submit' && target.form) return;
+      if (/^(check|complete)-|-(check)$/.test(target.id) || Object.keys(target.dataset).some(k => /^(check|show|reveal|complete)/i.test(k)) || /^(check|compare my|i have reviewed|complete this)/i.test(target.textContent.trim())) recordAttempt(target.textContent.trim());
+      else schedule();
+    });
+    document.addEventListener('submit', event => { if (!event.target.closest('.ap-dialog')) recordAttempt('Check answer'); });
+    document.addEventListener('input', schedule); document.addEventListener('change', schedule);
+    document.addEventListener('toggle', schedule, true);
+    const observer = new global.MutationObserver(schedule);
+    for (const id of options.roots || []) observer.observe(document.getElementById(id), {subtree: true, childList: true, characterData: true, attributes: true});
+    global.addEventListener('storage', event => {
+      if (event.key !== store.key && event.key !== null) return;
+      let value = null; try { value = parse(global.localStorage.getItem(store.key), options.id, options.compatibility); } catch {}
+      if (value && (value.cleared || value.epoch !== store.epoch)) { const latest = store.load(); if (latest.status === 'ok') { apply(latest.value); message(latest.value?.cleared ? 'cleared' : 'restored'); } }
+      else message('conflict');
+    });
+    suspended = false;
+    load();
+    // A migrated legacy capstone has already restored itself; save it in the shared format.
+    if (options.legacyKeys?.length && health === 'ready') { history = clone(options.initialHistory?.() || []); capture(true); }
+    const controller = {capture, restart, load, backup, recordAttempt, get history() { return clone(history); }, get health() { return health; }, get key() { return store.key; }};
+    global.ActivityProgressController = controller;
+    return controller;
+  }
+  const api = {createStore, parse, validateData, createCodec, mount};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.ActivityProgress = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+</script><script>(function(root){'use strict';
+const KEY='c4-north-quay-evaluation-v1',IDS=['assurance','validation','ai-release'];
+const copy=v=>JSON.parse(JSON.stringify(v));
+function empty(){return {schema:1,case:'north-quay-20261210',revision:0,entries:{},history:[]};}
+function validate(p){
+ if(!p||p.schema!==1||p.case!=='north-quay-20261210'||!Number.isInteger(p.revision)||p.revision<0||!p.entries||Array.isArray(p.entries)||!Array.isArray(p.history)||p.history.length>60)throw Error('Not a North Quay evaluation pack');
+ if(JSON.stringify(p).length>1800000)throw Error('Evaluation pack too large');
+ function entries(rows){for(const [id,e]of Object.entries(rows)){
+  if(!IDS.includes(id)||!e||typeof e!=='object'||Array.isArray(e)||typeof e.title!=='string'||e.title.length>200||typeof e.when!=='string'||e.when.length>100||typeof e.selfReviewed!=='boolean'||!Array.isArray(e.decisions)||e.decisions.length>20)throw Error('Invalid pack entry');
+  for(const key of ['note','question','plan','initialPlan','liveOutput'])if(typeof e[key]!=='string'||e[key].length>20000)throw Error('Invalid writing in pack');
+  for(const decision of e.decisions)if(!decision||['id','label','feedback'].some(k=>typeof decision[k]!=='string'||decision[k].length>5000))throw Error('Invalid decision in pack');
+ }}
+ entries(p.entries);for(const h of p.history){if(!h||typeof h.when!=='string'||!h.entries||Array.isArray(h.entries))throw Error('Invalid pack history');entries(h.entries);}
+ return copy(p);
+}
+function parse(raw){if(raw===null)return empty();if(typeof raw!=='string'||raw.length>1800000)throw Error('Evaluation pack too large');return validate(JSON.parse(raw));}
+function prior(pack,ids){return Object.fromEntries(ids.filter(id=>pack.entries[id]).map(id=>[id,copy(pack.entries[id])]));}
+function signature(rows){return JSON.stringify(rows);}
+function entry(s,D,when){return {title:D.title,when,note:s.note,question:s.question,plan:s.plan,initialPlan:s.initialRecord?.plan||'',liveOutput:s.liveOutput,selfReviewed:s.reviewed&&s.complete,decisions:D.questions.map(q=>{const o=q.options.find(o=>o.id===s.answers[q.id]);return {id:q.id,label:o?.text||'',feedback:o?.feedback||''};})};}
+function combine(pack,id,value,when){
+ const result=validate(pack);if(!IDS.includes(id))throw Error('Unknown pack task');
+ result.history.push({when,entries:copy(result.entries)});if(result.history.length>60)result.history.shift();result.entries[id]=copy(value);result.revision++;return validate(result);
+}
+function merge(pack,incoming,when){
+ const result=validate(pack),other=validate(incoming);result.history.push({when,entries:copy(result.entries)});if(result.history.length>60)result.history.shift();
+ for(const id of IDS)if(other.entries[id])result.entries[id]=copy(other.entries[id]);result.revision++;return validate(result);
+}
+const api={KEY,IDS,empty,validate,parse,prior,signature,entry,combine,merge};if(typeof module!=='undefined')module.exports=api;root.EvaluationPack=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+// Personal workbook generation runs entirely in the learner's browser.
+// The styles and package metadata come from the Artifact Tool-authored template.
+function splitWorkbookText(value) {
+  const chunks=[]; let text='', lines=1, width=0;
+  for (const char of String(value ?? '')) {
+    const advance=char==='\t'?4:(char.codePointAt(0)>=0x100 || 'MWmw'.includes(char))?2:1;
+    const newline=char==='\n'||char==='\r';
+    let nextLines=lines+(newline||width+advance>90?1:0);
+    if (text && (text.length+char.length>700 || nextLines>12)) { chunks.push({text,lines});text='';lines=1;width=0;nextLines=newline?2:1; }
+    text+=char;lines=nextLines;width=newline?0:width+advance>90?advance:width+advance;
+  }
+  if (text || !chunks.length) chunks.push({text,lines});
+  return chunks;
+}
+function workbookXMLText(value) {
+  return String(value).replace(/_x[0-9a-f]{4}_/gi,m=>'_x005F_'+m.slice(1))
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,c=>'_x'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')+'_')
+    .replace(/[&<>"'\r]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;','\r':'&#13;'}[c]));
+}
+function workbookCRC32(bytes) {
+  let crc=0xffffffff;
+  for(const byte of bytes){crc^=byte;for(let bit=0;bit<8;bit++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}
+  return (crc^0xffffffff)>>>0;
+}
+function workbookZip(parts) {
+  const enc=new TextEncoder(),local=[],directory=[];let offset=0;
+  const header=(size)=>{const bytes=new Uint8Array(size);return {bytes,view:new DataView(bytes.buffer)};};
+  for(const [name,text] of Object.entries(parts)){
+    const filename=enc.encode(name),data=text instanceof Uint8Array?text:enc.encode(text),crc=workbookCRC32(data),h=header(30+filename.length),v=h.view;
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(6,0x800,true);v.setUint16(12,0x21,true);v.setUint32(14,crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);v.setUint16(26,filename.length,true);h.bytes.set(filename,30);
+    const c=header(46+filename.length),cv=c.view;cv.setUint32(0,0x02014b50,true);cv.setUint16(4,20,true);cv.setUint16(6,20,true);cv.setUint16(8,0x800,true);cv.setUint16(14,0x21,true);cv.setUint32(16,crc,true);cv.setUint32(20,data.length,true);cv.setUint32(24,data.length,true);cv.setUint16(28,filename.length,true);cv.setUint32(42,offset,true);c.bytes.set(filename,46);
+    local.push(h.bytes,data);directory.push(c.bytes);offset+=h.bytes.length+data.length;
+  }
+  const size=directory.reduce((n,b)=>n+b.length,0),end=header(22);end.view.setUint32(0,0x06054b50,true);end.view.setUint16(8,directory.length,true);end.view.setUint16(10,directory.length,true);end.view.setUint32(12,size,true);end.view.setUint32(16,offset,true);
+  const result=new Uint8Array(offset+size+22);let position=0;for(const bytes of [...local,...directory,end.bytes]){result.set(bytes,position);position+=bytes.length;}return result;
+}
+
+function createEvaluationWorkbook(state,data,template){
+ if(!window.CRMPractice.ready(state,data)||!state.complete)throw Error('Complete the checked decisions and writing review before exporting.');
+ const parts={...template.parts};for(const[k,v]of Object.entries(parts))if(v&&typeof v==='object'&&v.base64)parts[k]=Uint8Array.from(atob(v.base64),c=>c.charCodeAt(0));
+ const parse=file=>{const d=new DOMParser().parseFromString(parts[file],'application/xml');if(d.querySelector('parsererror'))throw Error('Invalid workbook template');return d;};
+ const sheet=parse('xl/worksheets/sheet4.xml'),ns=sheet.documentElement.namespaceURI,sd=sheet.getElementsByTagNameNS(ns,'sheetData')[0];
+ const sampleB=sheet.querySelector('c[r="B6"]'),sampleC=sheet.querySelector('c[r="C6"]'),styleB=sampleB?.getAttribute('s'),styleC=sampleC?.getAttribute('s');let next=15;
+ function literal(t){return String(t??'').replace(/_x[0-9a-f]{4}_/gi,m=>'_x005F_'+m.slice(1)).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,c=>'_x'+c.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0')+'_');}
+ function cell(row,col,text,style){const c=sheet.createElementNS(ns,'c');c.setAttribute('r',col+next);if(style!==null&&style!==undefined)c.setAttribute('s',style);c.setAttribute('t','inlineStr');const is=sheet.createElementNS(ns,'is'),t=sheet.createElementNS(ns,'t');t.setAttribute('xml:space','preserve');t.textContent=literal(text);is.append(t);c.append(is);row.append(c);}
+ function add(label,text){for(const[i,p]of splitWorkbookText(text).entries()){const r=sheet.createElementNS(ns,'row');r.setAttribute('r',next);r.setAttribute('ht',String(Math.max(42,Math.min(390,p.lines*14+20))));r.setAttribute('customHeight','1');cell(r,'B',label+(i?' (continued)':''),styleB);cell(r,'C',p.text,styleC);sd.append(r);next++;}}
+ add('Activity',data.title);if(data.planField){add(data.planField.label,state.plan);add('First retained request / review',state.initialRecord?.plan||'');}if(state.liveOutput)add('Optional actual tool output — self-reviewed',state.liveOutput);
+ add(data.outputs[0].label,state.note);add(data.outputs[1].label,state.question);
+ for(const q of data.questions){const o=q.options.find(o=>o.id===state.answers[q.id]);add('Checked decision: '+q.id,q.prompt+'\nMy answer: '+(o?.text||'')+'\nFeedback: '+(o?.feedback||''));}
+ for(const e of Object.values(state.carry||{})){add('Retained earlier work: '+e.title,e.note+'\n\n'+e.question);}
+ add('Review status','Structured decisions checked; my written request, response and rationale self-reviewed. This records practice completion, not authority to send, update systems or approve go-live. Excel changes remain in this file.');
+ const dimension=sheet.getElementsByTagNameNS(ns,'dimension')[0];if(dimension)dimension.setAttribute('ref','B2:C'+(next-1));parts['xl/worksheets/sheet4.xml']=new XMLSerializer().serializeToString(sheet).replace(/encoding="utf8"/i,'encoding="UTF-8"');
+ const workbook=parse('xl/workbook.xml');for(const n of workbook.getElementsByTagNameNS(ns,'definedName'))if(n.getAttribute('name')==='_xlnm.Print_Area'&&n.getAttribute('localSheetId')==='3')n.textContent="'Release'!$B$2:$C$"+(next-1);
+ parts['xl/workbook.xml']=new XMLSerializer().serializeToString(workbook).replace(/encoding="utf8"/i,'encoding="UTF-8"');return workbookZip(parts);
+}
+</script><script>(function(root){'use strict';
+function verdict(s,q){const a=s.answers[q.id],checked=Object.hasOwn(s.checked,q.id)&&s.checked[q.id]===(a||''),o=q.options.find(x=>x.id===a);
+ if(!checked)return {cl:'pending',label:a?'Not checked':'Choose an answer',text:a?'Not checked. Check this decision before continuing.':'Choose an answer using the case evidence, then check your decision.'};
+ if(o?.correct)return {cl:'correct',label:'✓ Correct',text:'Correct. '+o.feedback.replace(/^Correct\.\s*/,'')+' Continue with the next decision or stage.'};
+ return {cl:'wrong',label:'Try again',text:'Try again. '+(o?.feedback||'Choose an answer, then check it.').replace(/^Try again\.\s*/,'')+' Change your answer and check again.'};}
+function stageState(s,i,C,D){if(i===0)return s.cur>0||Object.keys(s.answers).length?'done':'current';if(i===4)return s.complete&&C.ready(s,D)?'done':C.unlocked(s,4,D)?'available':'locked';return C.stageReady(s,i,D)?'done':C.unlocked(s,i,D)?'available':'locked';}
+function progress(s,C,D){const checked=D.questions.filter(q=>C.right(s,q)).length,complete=s.complete&&C.ready(s,D);return {checked,complete,value:checked+(complete?1:0),max:D.questions.length+1};}
+const api={verdict,stageState,progress};if(typeof module!=='undefined')module.exports=api;root.CRMView=api;
+})(typeof globalThis!=='undefined'?globalThis:this);
+</script><script>(function(){'use strict';
+const D=window.ACTIVITY_DATA,C=window.CRMPractice,V=window.CRMView,P=window.EvaluationPack,$=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let state=C.empty(),progress=null,sourceTab='',pack=P.empty(),packMessage='Keep your completed evaluation pack for your review and later application. This activity keeps its own Saved work.',pendingImport=null;
+function sources(){return Object.keys(D.evidence).filter(id=>(D.sourceStages[id]||0)<=state.cur&&C.unlocked(state,D.sourceStages[id]||0,D));}
+function evidence(){const names=sources();if(!names.includes(sourceTab))sourceTab=names[0];return `<div class="file-tabs" role="tablist" aria-label="Case evidence">${names.map((s,i)=>`<button role="tab" type="button" class="file-tab file-${i%4}" id="source-${i}" aria-controls="case-evidence" aria-selected="${sourceTab===s}" tabindex="${sourceTab===s?0:-1}" data-source="${esc(s)}">${esc(s)}</button>`).join('')}</div><section id="case-evidence" role="tabpanel" aria-labelledby="source-${names.indexOf(sourceTab)}" class="file-sheet" tabindex="0"><h3>${esc(sourceTab)}</h3><div class="preserve">${esc(D.evidence[sourceTab])}</div></section>`;}
+function questions(stage){return D.questions.filter(q=>q.stage===stage).map(q=>{const f=V.verdict(state,q),allowed=C.allowed(state,q,D);return `<fieldset ${allowed?'':'disabled'} id="decision-${q.id}" class="${f.cl}" aria-describedby="feedback-${q.id}"><legend>${esc(q.prompt)}</legend><span class="decision-state">${allowed?esc(f.label):'Locked · complete the decision above'}</span>${q.options.map(o=>{const selected=state.answers[q.id]===o.id;return `<label class="pick ${selected?'selected '+f.cl:''}"><input type="radio" name="${q.id}" id="answer-${q.id}-${o.id}" data-answer="${q.id}" value="${o.id}" ${selected?'checked':''} ${selected&&f.cl==='wrong'?'aria-invalid="true"':''} aria-describedby="feedback-${q.id}"><span>${esc(o.text)}</span>${selected&&f.cl==='correct'?'<b class="choice-mark" aria-label="Correct">✓</b>':''}</label>`;}).join('')}<button type="button" data-check="${q.id}">${f.cl==='correct'?'Checked ✓':'Check decision'}</button><p class="fb ${f.cl}" id="feedback-${q.id}" role="status">${allowed?esc(f.text):'Finish and check the previous decision to open this one.'}</p></fieldset>`;}).join('');}
+function resources(){return `<p class="onscreen-note"><strong>Complete this exercise on screen.</strong> The optional Excel working copy has the initial evidence and editable assurance, validation, trace and release sheets. Later records open at the relevant stage here.</p><details class="drawer"><summary>Optional Excel and pack downloads</summary><p><button id="download-start">Download the Excel working copy</button> <button id="download-pack">Download my evaluation pack</button></p><p>Excel edits stay in that file. Import your earlier assurance and validation pack here. Download your completed pack to keep the final response and review record. Each activity’s Saved work keeps its own progress, retained pack and attempt history on this browser/device.</p><label>Choose a pack backup <input id="import-pack" type="file" accept="application/json,.json"></label><div id="pack-import-preview"></div></details><p><a href="fallback.html">Complete text alternative</a> · <a href="fallback.pdf" download>PDF alternative</a></p>`;}
+function priorWork(){if(!D.previous.length)return '';if(D.ai&&state.cur<3)return '<p>Your earlier evaluation work will be used in the 17 April reconciliation. Keep this initial request within the permitted 14 April extracts.</p>';const rows=state.carry;return `<section class="worked"><h3>Earlier work in your evaluation pack</h3>${rows&&Object.keys(rows).length?Object.values(rows).map(e=>`<details><summary>${esc(e.title)} · your retained writing (${e.selfReviewed?'self-reviewed':'draft, not self-reviewed'})</summary><h4>Response / review</h4><div class="preserve">${esc(e.note)}</div><h4>Trace / actions</h4><div class="preserve">${esc(e.question)}</div></details>`).join(''):`<p>${esc(D.starting_record)}</p>`}<p><button id="load-prior">Load my current earlier work</button></p><p>Loading uses your own earlier pack entries when available, with their draft or self-review status shown. It keeps your current writing and requires a fresh self-review.</p></section>`;}
+function plan(){if(!D.planField)return '';return `<section class="worked"><label class="field" for="plan">${esc(D.planField.label)}</label><p>${esc(D.planField.prompt)}</p><textarea id="plan" rows="8" maxlength="20000">${esc(state.plan)}</textarea><label class="pick"><input id="planReviewed" type="checkbox" ${state.planReviewed?'checked':''} ${state.plan.trim()?'':'disabled'}>${esc(D.planField.review_label)}</label><p>Your writing is self-reviewed. This check records your review, not an automatic quality grade.</p>${D.ai?`<button id="select-request" ${state.plan.trim()?'':'disabled'}>Select my request and permitted initial extracts</button><details id="input-pack-drawer"><summary>Read the permitted initial input pack</summary><textarea id="input-pack" rows="12" readonly>${esc(inputPack())}</textarea></details><p>Optional live use: copy this pack into an organisation-approved workspace only. Keep the actual output for your own review. The later records are not added to this initial live-input permission.</p>`:''}</section>`;}
+function inputPack(){const permitted=['QR-01','QR-01 / C1','QR-01 / C2','QR-01 / C3','QR-01 / C4','ES-02','PS-03','TR-04 / P1','TR-04 / P2','TR-04 / R1','AI-05'];return 'My request\n'+state.plan+'\n\nPermitted initial extracts\n\n'+permitted.filter(id=>D.evidence[id]).map(id=>D.evidence[id]).join('\n\n');}
+function retained(){return state.initialRecord?`<details class="worked"><summary>${D.ai?'Read your first request, retained before the supplied response':'Read your retained initial results review'}</summary><div class="preserve">${esc(state.initialRecord.plan)}</div></details>`:'';}
+function worked(){if(!state.note.trim()||!state.question.trim())return '<p>Write both outputs before opening the worked comparison.</p>';return `<details id="worked-comparison" class="worked"><summary>Compare with the fixed worked example</summary><h3>${esc(D.outputs[0].label)}</h3><div class="preserve">${esc(D.worked_note)}</div><h3>${esc(D.outputs[1].label)}</h3><div class="preserve">${esc(D.worked_question)}</div><p>Your wording may differ. Check the evidence, scope, result and action. Free writing is self-reviewed.</p></details>`;}
+function pane(){
+ if(state.cur===0)return `<h2 id="pane-title" tabindex="-1">Your assignment</h2><p>${esc(D.intro)}</p><p>${esc(D.task)}</p>${resources()}${priorWork()}`;
+ if(state.cur<4)return `<h2 id="pane-title" tabindex="-1">${esc(D.stages[state.cur])}</h2><p>${esc(D.stage_prompts[state.cur])}</p>${state.cur>1?retained():''}${D.ai&&state.cur===2?'<p class="onscreen-note">AD-06 is the supplied 14 April response. It was not generated from your personal request. Inspect it using the initial sources, then reconcile the later human-updated draft in the next stage.</p><details><summary>Optional: keep an actual approved-tool output for your own review</summary><label class="field" for="liveOutput">Actual output from your optional live task</label><textarea id="liveOutput" rows="8" maxlength="20000">'+esc(state.liveOutput)+'</textarea><p>The structured checks below concern the supplied AD-06 response. Review a different live output yourself against the same source criteria.</p></details>':''}${D.ai&&state.cur===3?priorWork():''}${questions(state.cur)}${state.cur===1?plan():''}`;
+ return `<h2 id="pane-title" tabindex="-1">Your completed evaluation pack</h2><p>Your structured decisions are checked. Complete your own writing and source review. The green completion tick records this practice and self-review.</p>${priorWork()}${retained()}<label class="field" for="note">${esc(D.outputs[0].label)}</label><p>${esc(D.outputs[0].prompt)}</p><textarea id="note" rows="10" maxlength="20000">${esc(state.note)}</textarea><label class="field" for="question">${esc(D.outputs[1].label)}</label><p>${esc(D.outputs[1].prompt)}</p><textarea id="question" rows="10" maxlength="20000">${esc(state.question)}</textarea><div id="worked-area">${worked()}</div><label class="pick"><input id="reviewed" type="checkbox" ${state.reviewed?'checked':''}>I compared both outputs with the sources and worked comparison and made any necessary corrections.</label><button id="complete-practice" ${C.ready(state,D)?'':'disabled'}>Complete self-review and save to my pack</button><p id="completion-status" class="completion-banner" role="status">${state.complete?'Checked decisions and self-review complete.':'Complete both outputs and the review before finishing.'}</p><p><button id="download-answers" ${state.complete&&C.ready(state,D)?'':'disabled'}>Download Excel with my actual work</button> <button id="download-completed-pack">Download my completed evaluation pack</button></p>${resources()}`;
+}
+function update(){const p=V.progress(state,C,D);$('stages').innerHTML=D.stages.map((t,i)=>{const status=V.stageState(state,i,C,D);return `<button type="button" id="stage-${i}" class="${status}" data-go="${i}" ${C.unlocked(state,i,D)?'':'disabled'} ${state.cur===i?'aria-current="step"':''}><span class="stage-mark" aria-hidden="true">${status==='done'?'✓':i+1}</span><span class="stage-label">${esc(t)}<small>${status==='done'?'Complete':state.cur===i?'In progress':status==='locked'?'Complete earlier decisions':'Ready to open'}</small></span></button>`;}).join('');$('desk-progress').innerHTML=`<div class="meter"><label for="decision-progress">${p.complete?'✓ Practice complete':p.checked+' of '+D.questions.length+' decisions checked'}</label><progress id="decision-progress" max="${p.max}" value="${p.value}">${p.value} of ${p.max}</progress><span>${p.complete?'Writing self-reviewed':'Green ticks show your progress'}</span></div>`;
+ const next=$('continue');if(next)next.disabled=!C.unlocked(state,state.cur+1,D);const done=$('complete-practice');if(done){done.disabled=!C.ready(state,D)||state.complete;done.textContent=p.complete?'Completed ✓':'Complete self-review and save to my pack';}const ex=$('download-answers');if(ex)ex.disabled=!p.complete;const review=$('reviewed');if(review)review.checked=state.reviewed;const pr=$('planReviewed');if(pr){pr.checked=state.planReviewed;pr.disabled=!state.plan.trim();}const cr=$('select-request');if(cr)cr.disabled=!state.plan.trim();const packInput=$('input-pack');if(packInput)packInput.value=inputPack();const status=$('completion-status');if(status)status.className='completion-banner '+(p.complete?'is-complete':'needs-review');
+}
+function render(focus=false){const a=document.activeElement,remember=a?.id,selection=a&&typeof a.selectionStart==='number'?[a.selectionStart,a.selectionEnd]:null,scroll=[scrollX,scrollY],opened=[...document.querySelectorAll('#interactive details[open][id]')].map(e=>e.id);$('current-pane').innerHTML=pane()+`<p id="pack-status" role="status">${esc(packMessage)}</p><div class="navigation"><button data-go="${state.cur-1}" ${state.cur>0?'':'disabled'}>Previous</button>${state.cur<4?`<button id="continue" data-go="${state.cur+1}" ${C.unlocked(state,state.cur+1,D)?'':'disabled'}>${state.cur===0?'Start the exercise →':'Continue →'}</button>`:''}</div>`;$('evidence').innerHTML=evidence();update();for(const id of opened){const el=$(id);if(el?.tagName==='DETAILS')el.open=true;}if(focus)$('pane-title')?.focus();else if(remember){const el=$(remember);if(el){el.focus({preventScroll:true});if(selection&&el.setSelectionRange)el.setSelectionRange(...selection);}scrollTo(...scroll);}}
+function freshPack(){pack=state.pack;return pack;}
+let templatePromise;
+async function templateParts(){if(!templatePromise)templatePromise=(async()=>{if(typeof DecompressionStream==='undefined')throw Error('This browser does not support the optional workbook download');const bytes=Uint8Array.from(atob(window.EVALUATION_TEMPLATE_GZIP),c=>c.charCodeAt(0)),stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));return JSON.parse(await new Response(stream).text());})();return templatePromise;}
+function download(raw,name,type){const url=URL.createObjectURL(new Blob([raw],{type})),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+function packWithCurrent(){let current;try{current=freshPack();}catch(e){current=pack;}return P.combine(current,D.pack_key,P.entry(state,D,new Date().toISOString()),new Date().toISOString());}
+function savePack(){try{const next=P.combine(freshPack(),D.pack_key,P.entry(state,D,new Date().toISOString()),new Date().toISOString());state.pack=next;pack=next;packMessage='Your completed writing and decisions are in this evaluation pack. Download it to keep your completed response and review record.';}catch(e){packMessage='Your practice is complete, but the pack entry could not be added: '+e.message+' Saved work retains your activity writing.';}}
+function checkPriorChange(){if(!state.carry||!D.previous.length)return;try{const next=P.prior(freshPack(),D.previous);if(P.signature(next)!==P.signature(state.carry)){C.invalidate(state);packMessage='Your imported earlier evaluation work changed. Load the current earlier work and reconcile your response before completing self-review again.';render();progress?.capture();}}catch(e){packMessage='Earlier-work storage could not be read. Your current writing is retained.';}}
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.source){sourceTab=b.dataset.source;render();$('source-'+sources().indexOf(sourceTab))?.focus();}
+ else if(b.dataset.go!==undefined){if(C.go(state,Number(b.dataset.go),D)){render(true);progress?.capture();}}
+ else if(b.dataset.check){C.check(state,b.dataset.check,D);render();progress?.capture();}
+ else if(b.id==='complete-practice'){if(C.complete(state,D)){savePack();render();progress?.capture();}}
+ else if(b.id==='load-prior'){try{const rows=P.prior(freshPack(),D.previous);C.change(state,'carry',rows,D);packMessage=Object.keys(rows).length?'Your own earlier writing is loaded below. Reconcile it with the current evidence and review your outputs again.':'No earlier completed pack entries were found here. The provided starting record remains available.';render();progress?.capture();}catch(err){packMessage='Earlier work could not be loaded: '+err.message;render();}}
+ else if(b.id==='download-start'){try{const t=await templateParts();download(workbookZip(t.parts),'north-quay-evaluation.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');}catch(err){packMessage='Excel download unavailable: '+err.message+'. You can complete all work on screen.';render();}}
+ else if(b.id==='download-answers'){if(state.complete&&C.ready(state,D)){try{download(createEvaluationWorkbook(state,D,await templateParts()),'north-quay-my-'+D.pack_key+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');}catch(err){packMessage='Excel export unavailable: '+err.message;render();}}}
+ else if(b.id==='download-pack'||b.id==='download-completed-pack')download(JSON.stringify(packWithCurrent(),null,2),'north-quay-evaluation-pack.json','application/json');
+ else if(b.id==='select-request'){const drawer=$('input-pack-drawer');if(drawer)drawer.open=true;$('input-pack')?.focus();$('input-pack')?.select();$('live').textContent='Your request and permitted initial extracts are selected. Copy them to your organisation-approved workspace when appropriate. No tool was contacted.';}
+ else if(b.id==='apply-pack-import'&&pendingImport){try{const old=freshPack(),next=P.merge(old,pendingImport,new Date().toISOString());state.pack=next;pack=next;pendingImport=null;C.invalidate(state);packMessage='Imported pack entries saved; previous pack entries remain in pack history. Load the earlier work you want to use, then reconcile your writing.';render();progress?.capture();}catch(err){packMessage='Pack import not saved: '+err.message;render();}}
+});
+async function changed(e){const a=e.target;
+ if(a.id==='import-pack'){try{const file=a.files?.[0];if(!file)return;if(file.size>1800000)throw Error('File too large');pendingImport=P.parse(await file.text());$('pack-import-preview').innerHTML='<p>Imported entries: '+Object.values(pendingImport.entries).map(x=>esc(x.title)).join(', ')+'. Current pack entries are retained in pack history before replacement.</p><button id="apply-pack-import">Use these imported pack entries</button>';}catch(err){pendingImport=null;$('pack-import-preview').textContent='Pack not loaded: '+err.message;}return;}
+ if(e.type==='change'&&['note','question','plan','liveOutput'].includes(a.id)&&state[a.id]===a.value)return;let ok=false;if(a.dataset.answer)ok=C.change(state,a.dataset.answer,a.value,D);else if(['note','question','plan','liveOutput'].includes(a.id))ok=C.change(state,a.id,a.value,D);else if(['reviewed','planReviewed'].includes(a.id))ok=C.change(state,a.id,a.checked,D);if(!ok)return;
+ if(e.type==='input'){update();const area=$('worked-area');if(area){const permitted=!!state.note.trim()&&!!state.question.trim();if(permitted&&!$('worked-comparison')||!permitted&&$('worked-comparison'))area.innerHTML=worked();}const status=$('completion-status');if(status)status.textContent='Your writing changed. Compare both outputs and complete self-review again.';}else render();progress?.capture();
+}
+document.addEventListener('change',changed);document.addEventListener('input',e=>{if(['note','question','plan','liveOutput'].includes(e.target.id))changed(e);});
+document.addEventListener('keydown',e=>{const b=e.target.closest('[data-source]');if(!b||!['ArrowRight','ArrowLeft','Home','End'].includes(e.key))return;e.preventDefault();const names=sources(),i=names.indexOf(sourceTab),next=e.key==='Home'?0:e.key==='End'?names.length-1:(i+(e.key==='ArrowRight'?1:-1)+names.length)%names.length;sourceTab=names[next];render();$('source-'+next)?.focus();});
+window.addEventListener('focus',checkPriorChange);
+render();progress=window.ActivityProgress.mount({id:D.activity_id,compatibility:D.compatibility,roots:['interactive'],getState:()=>state,setState:s=>{state=C.normalise(s,D);},afterRestore:()=>{pack=state.pack;render();checkPriorChange();},reset:()=>{state=C.empty();pack=state.pack;render();},currentRoot:()=>$('current-pane')});
+window.crmState=()=>JSON.parse(JSON.stringify(state));window.evaluationPackState=()=>JSON.parse(JSON.stringify(pack));
+})();
+</script></body></html>
