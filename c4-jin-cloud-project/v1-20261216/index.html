@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jin Cloud Solutions · Discovery meeting</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152e43;font:17px/1.53 "Segoe UI",sans-serif}header{background:#0b2941;color:white;padding:18px 4vw}header,.row,.foot,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0 0 .65em}h1{font-size:clamp(22px,3vw,32px);line-height:1.15;margin:0}h2{font-size:24px;line-height:1.25}h3{font-size:19px}small,.hint{font-size:15px;color:#425870}.caps{font-size:13px;font-weight:700;letter-spacing:1.7px;color:#87e8da;text-transform:uppercase}
+main{max-width:1460px;margin:auto;padding:16px 3vw}button,.pick,select{font:600 16px/1.25 "Segoe UI",sans-serif;color:#153752;border:1px solid #afc1ce;background:#fff;border-radius:8px;padding:10px 15px;cursor:pointer}
+button:hover,.pick:hover{background:#e2f5f3;color:#144943}
+.primary,button[aria-current=step]{background:#08645f;color:#fff;border-color:#08645f}.primary:hover{background:#064d46;color:white}
+nav{justify-content:flex-start;padding:12px 0 16px}nav button{flex:1;white-space:nowrap}nav button span{font-size:14px;opacity:.88}
+.grid{display:grid;grid-template-columns: minmax(290px, .87fr) minmax(360px, 1.25fr);gap:20px;align-items:start}
+aside,section{background:white;border:1px solid #d5e0e6;border-radius:14px;padding:clamp(16px,2vw,30px)}aside{position:sticky;top:14px;max-height:calc(100vh - 35px);overflow:auto}
+details{margin-top:9px;border:1px solid #d2e0e6;border-radius:9px;overflow:hidden}summary{cursor:pointer;background:#f5f9fb;padding:12px;font-weight:650}details[open] summary{color:#075953;background:#e6f4f1}details p{padding:5px 15px 0}details p:first-of-type{padding-top:13px}details p:last-child{padding-bottom:8px}label{display:block;font-weight:600;margin-top:18px}textarea,input[type=text]{font:inherit;line-height:1.42;display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #8da6b6;border-radius:6px;resize:vertical;color:#0d2f3e;background:#feffff}textarea:focus,input:focus,button:focus-visible,summary:focus-visible,.pick:focus-within{outline:3px solid #cf7d00;outline-offset:3px}
+#save{color:#bef3e8;font-size:15px}#source{font-size:15px;max-width:100%}.foot{margin-top:22px;border-top:1px solid #d8e1e6;padding-top:16px}#notice{font-weight:600;color:#805011;overflow-wrap:anywhere}
+.info{padding:12px 16px;border-radius:8px;background:#fff6d7;color:#553b09;margin-bottom:14px}.pick{margin:0;position:relative}input[type=file]{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}#report{overflow-wrap:anywhere}#report p{white-space:pre-wrap}.paper{border-top:1px solid #aebeca;padding-top:16px;margin-top:22px}#bar{height:5px;background:#ccdce2;border-radius:8px}#prog{height:100%;background:#148c7d;border-radius:8px}#count{font-size:15px}footer{margin-top:22px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:850px){.grid{grid-template-columns:1fr}aside{position:static;max-height:none}nav button{white-space:normal;min-width:42%}main{padding:12px}#source{width:100%}}
+@media print{header,nav,aside,.foot,footer,.row,#notice,#bar,#editor,.info{display:none!important}.grid{display:block}main,section,body{background:white;padding:0;border:none;font-size:11pt}#report{display:block!important}h2,h3,strong{break-after:avoid}p{orphans:3}#report p{white-space:pre-wrap}}
+header{flex-wrap:wrap;gap:12px}#save{max-width:38ch;overflow-wrap:anywhere}#saved-work-toggle{color:#054958;background:#fff}@media(max-width:680px){#save{width:100%;max-width:none}}</style>
+<header><div><div class="caps">Sales project &nbsp; / &nbsp; 20 May 2025</div><h1>Jin Cloud Solutions</h1></div><div id="save" role="status">Personal workspace</div></header>
+<main>
+<div class="row"><strong>Prepare for Mira’s discovery meeting</strong><span id="count"></span></div>
+<div id="bar"><div id="prog"></div></div>
+<nav id="tabs" aria-label="Project stages"></nav>
+<p id="notice" role="status"></p>
+<div class="grid">
+<aside id="evidence"><h2>Case file</h2>
+<p class="hint">Open any note while you write. All names, prices and results belong to this fictional exercise.</p>
+<details open><summary>1 &nbsp; Customer enquiry · 12 May</summary>
+<p><strong>Mira Tan · Head of Infrastructure</strong><br>Jin Cloud Solutions · North America<br>Inbound website enquiry routed on 12 May 2025</p>
+<p>Our team supports about 600 employees. Our on-site backup and archive systems are full. Maintenance is getting expensive and our restores take too long.</p><p>We’re considering a phased migration over six to twelve months, starting with one business unit. Leadership wants to know how we’ll address resilience, security and compliance. Can you help us plan a pilot?</p></details>
+<details><summary>2 &nbsp; Qualification call · 19 May</summary>
+<p><strong>Internal call note · 19 May 2025</strong></p><p>Mira and I discussed an initial pilot opportunity of approximately USD 120,000. We agreed on a 45-minute discovery meeting next week. Mira will help identify the business unit. We still need to establish who can approve the budget and who can sign off the recovery test.</p><p>Our account team considers this qualified, with the first meeting agreed. No formal proposal has gone out. Our account lead reviews customer email before release.</p></details>
+<details><summary>3 &nbsp; Commercial estimate · 20 May</summary>
+<p><strong>Commercial lead · for planning only</strong></p><p>Illustrative monthly base charge of USD 10,000 for 12 months. Additional restore traffic is billed separately. We have no usage forecast yet.</p><p>Confirm the pilot scope and expected traffic with me before I prepare a formal quote. We do not have a signed order.</p></details>
+<details><summary>4 &nbsp; Specialist’s report · 20 May</summary>
+<p><strong>Recovery specialist · lab observation</strong></p><p>A sample data set was restored in 90 minutes. We did not open the application, test user access or check a working transaction. The sample was smaller than the proposed production workload.</p><p>Jin Cloud has yet to confirm a target or identify the person who will check that the application works. We can design the pilot test once we understand the workload and the business requirement.</p></details>
+<details><summary>5 &nbsp; Suggested email · unchecked</summary>
+<p><strong>AI-assisted draft for your review</strong></p><p>Hi Mira,</p><p>Thanks for agreeing to our meeting. Your pilot is approved at a fixed price of USD 120,000 for the year, including all restore traffic. Our tests guarantee your team will be back at work within 90 minutes. I’ll ask delivery to start the migration on Monday.</p><p>Best wishes,<br>Alex</p></details>
+</aside>
+<section><div id="editor"></div><div id="report" hidden></div>
+<div class="foot"><button id="prev">Back</button><button id="next" class="primary">Continue</button></div></section>
+</div>
+<footer><div class="row"><button id="download" class="primary">Download my work (.txt)</button><button id="backup">Save editable copy (.json)</button><label class="pick">Resume from a copy<input id="load" type="file" accept=".json,application/json"></label><button id="plain">Plain text exercise (.txt)</button><button id="print">Print or save PDF</button></div>
+<p class="hint" style="margin-top:14px">Use only the fictional case. Entries stay in this browser on this device when storage is available. The editable file is your backup. Download it before changing browsers or closing a private window. This exercise sends no messages and awards no marks.</p>
+<details><summary>Working on a shared device?</summary><p>Keep a copy of your work, then remove it from this browser.</p><p><button id="clear">Clear this project on this device</button></p></details></footer>
+</main>
+<script>/* Shared local-only progress and attempt history. No network, analytics or account storage. */
+(function (global) {
+  'use strict';
+  const SCHEMA = 1, LIMIT = 1800000;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  function validateData(value, depth = 0) {
+    if (depth > 60) throw Error('Saved data is too deeply nested');
+    if (value === null || typeof value === 'boolean') return;
+    if (typeof value === 'string') { if (value.length > 100000) throw Error('Saved text is too long'); return; }
+    if (typeof value === 'number') { if (!Number.isFinite(value)) throw Error('Invalid number'); return; }
+    if (typeof value !== 'object') throw Error('Invalid saved value');
+    for (const [key, item] of Object.entries(value)) {
+      if (['__proto__', 'constructor', 'prototype'].includes(key)) throw Error('Unsafe saved key');
+      validateData(item, depth + 1);
+    }
+  }
+  function parse(raw, id, compatibility) {
+    if (raw === null) return null;
+    if (raw.length > LIMIT) throw Error('Saved copy is too large');
+    const value = JSON.parse(raw); validateData(value);
+    if (!value || value.schema !== SCHEMA || value.id !== id || typeof value.epoch !== 'string' || !Number.isInteger(value.revision) || value.revision < 0) throw Error('Invalid saved copy');
+    if (value.cleared === true) return value;
+    if (value.compatibility !== compatibility) throw Error('Saved copy belongs to a different activity edition');
+    if (!value.snapshot || !Array.isArray(value.history)) throw Error('Incomplete saved copy');
+    for (const attempt of value.history) {
+      if (!attempt || typeof attempt.title !== 'string' || typeof attempt.when !== 'string' || !Array.isArray(attempt.answers) || !Array.isArray(attempt.feedback)) throw Error('Invalid attempt');
+      if (attempt.answers.some(x => !x || typeof x.label !== 'string' || typeof x.value !== 'string') || attempt.feedback.some(x => typeof x !== 'string')) throw Error('Invalid attempt detail');
+    }
+    return value;
+  }
+  function createStore(getStorage, id, compatibility, random = () => String(Date.now()) + '-' + Math.random().toString(36).slice(2)) {
+    const key = 'futurelearn:progress:v1:' + id;
+    let baseline = null, epoch = random(), revision = 0, ready = false, paused = false;
+    function load() {
+      let raw;
+      try { raw = getStorage().getItem(key); } catch { ready = false; return {status: 'unavailable'}; }
+      try {
+        const value = parse(raw, id, compatibility);
+        baseline = raw; ready = true; paused = false;
+        if (value) { epoch = value.epoch; revision = value.revision; }
+        return {status: 'ok', value};
+      } catch (error) { baseline = raw; ready = true; paused = true; return {status: 'invalid', message: error.message}; }
+    }
+    function save(snapshot, history) {
+      if (!ready) {
+        const result = load();
+        if (result.status !== 'ok') return result;
+        if (result.value) { paused = true; return {status: 'conflict', value: result.value}; }
+      }
+      if (paused) return {status: 'paused'};
+      try {
+        const storage = getStorage(), current = storage.getItem(key);
+        if (current !== baseline) {
+          paused = true;
+          let value = null;
+          try { value = parse(current, id, compatibility); } catch {}
+          return {status: 'conflict', value, generationChanged: !!value && value.epoch !== epoch};
+        }
+        const value = {schema: SCHEMA, id, compatibility, epoch, revision: revision + 1, snapshot, history};
+        validateData(value);
+        const raw = JSON.stringify(value);
+        if (raw.length > LIMIT) throw Error('Saved work is too large');
+        storage.setItem(key, raw);
+        if (storage.getItem(key) !== raw) { paused = true; return {status: 'conflict'}; }
+        baseline = raw; revision++; return {status: 'ok'};
+      } catch { return {status: 'unavailable'}; }
+    }
+    function erase(legacyKeys = []) {
+      try {
+        const storage = getStorage();
+        // A tombstone contains no learner work and fences delayed saves in older tabs.
+        const value = {schema: SCHEMA, id, epoch: random(), revision: 0, cleared: true};
+        const raw = JSON.stringify(value);
+        storage.setItem(key, raw);
+        if (storage.getItem(key) !== raw) throw Error('Erase did not persist');
+        for (const legacy of legacyKeys) { if (legacy !== key) storage.removeItem(legacy); }
+        if (legacyKeys.some(legacy => legacy !== key && storage.getItem(legacy) !== null)) throw Error('Legacy erase failed');
+        baseline = raw; epoch = value.epoch; revision = 0; ready = true; paused = false;
+        return {status: 'ok', value};
+      } catch { paused = true; return {status: 'unavailable'}; }
+    }
+    return {key, load, save, erase, pause: () => { paused = true; }, get epoch() { return epoch; }};
+  }
+
+  // Presentation is encoded as inert, allowlisted DOM data, never stored/replayed HTML.
+  // Keeping existing keyed nodes retains their directly attached input/click listeners.
+  const TAGS = new Set('main figure figcaption aside header footer nav time output sup sub u s kbd samp mark abbr cite q wbr div section article p span strong b em i small ul ol li dl dt dd h1 h2 h3 h4 h5 h6 label fieldset legend input textarea select option optgroup button a img details summary table caption thead tbody tfoot tr th td blockquote pre code br hr progress meter svg g path circle rect line polyline polygon text title desc'.split(' '));
+  const ATTR = /^(id|class|hidden|disabled|open|checked|selected|type|name|value|for|role|tabindex|maxlength|min|max|step|rows|cols|multiple|placeholder|autocomplete|inputmode|width|height|alt|title|target|rel|colspan|rowspan|scope|viewBox|d|cx|cy|r|x|y|x1|x2|y1|y2|points|fill|stroke|stroke-width|preserveAspectRatio|aria-[a-z-]+|data-[a-z0-9-]+)$/;
+  function createCodec(document, rootIds, media = []) {
+    const urls = [...new Set([...document.querySelectorAll('img[src],a[href]')].map(e => e.getAttribute(e.tagName === 'IMG' ? 'src' : 'href')).concat(media).filter(x => typeof x === 'string'))].sort();
+    const transient = new Set(['pop', 'wob', 'newly-solved']);
+    function attributes(node) {
+      const result = {};
+      for (const a of node.attributes) {
+        if (ATTR.test(a.name)) result[a.name] = a.name === 'class' ? a.value.split(/\s+/).filter(x => !transient.has(x)).join(' ') : a.value;
+        else if ((a.name === 'src' || a.name === 'href') && urls.includes(a.value)) result[a.name] = urls.indexOf(a.value);
+      }
+      const style = {};
+      for (const name of node.style) {
+        const value = node.style.getPropertyValue(name);
+        if (/^(width|height|opacity|transform|background-color|color|border-color|--[a-z-]+)$/.test(name) && /^[a-z0-9\s#%.,()+-]+$/i.test(value) && !/url|expression/i.test(value)) style[name] = value;
+      }
+      if (Object.keys(style).length) result.style = style;
+      return result;
+    }
+    function encode(node) {
+      if (node.nodeType === 3) return ['#', node.data];
+      if (node.nodeType !== 1 || !TAGS.has(node.localName)) return null;
+      const props = {};
+      if (node.matches('input:not([type=file]),textarea,select')) { props.value = node.value; if (node.matches('input[type=checkbox],input[type=radio]')) props.checked = node.checked; }
+      return [node.localName, attributes(node), props, [...node.childNodes].map(encode).filter(Boolean)];
+    }
+    function validate(tree, budget = {n: 0}, depth = 0) {
+      if (++budget.n > 25000 || depth > 50 || !Array.isArray(tree)) throw Error('Invalid saved view');
+      if (tree[0] === '#') { if (tree.length !== 2 || typeof tree[1] !== 'string') throw Error('Invalid text'); return; }
+      if (tree.length !== 4 || !TAGS.has(tree[0]) || !tree[1] || !tree[2] || !Array.isArray(tree[3])) throw Error('Invalid saved element');
+      for (const [name, value] of Object.entries(tree[1])) {
+        if (name === 'href' || name === 'src') { if (!Number.isInteger(value) || !urls[value]) throw Error('Invalid resource'); }
+        else if (name === 'style') {
+          if (!value || typeof value !== 'object' || Array.isArray(value)) throw Error('Invalid style');
+          for (const [k, v] of Object.entries(value)) if (!/^(width|height|opacity|transform|background-color|color|border-color|--[a-z-]+)$/.test(k) || typeof v !== 'string' || !/^[a-z0-9\s#%.,()+-]+$/i.test(v) || /url|expression/i.test(v)) throw Error('Invalid style value');
+        } else if (!ATTR.test(name) || typeof value !== 'string') throw Error('Invalid attribute');
+      }
+      if (Object.keys(tree[2]).some(x => !['value', 'checked'].includes(x)) || (tree[2].value !== undefined && typeof tree[2].value !== 'string') || (tree[2].checked !== undefined && typeof tree[2].checked !== 'boolean')) throw Error('Invalid control');
+      for (const child of tree[3]) validate(child, budget, depth + 1);
+    }
+    const treeKey = tree => tree[0] === '#' ? null : tree[1].id ? 'id:' + tree[1].id : tree[0] === 'input' && tree[1].name ? 'input:' + tree[1].name + ':' + tree[1].value : tree[0] === 'option' ? 'option:' + tree[1].value : tree[0] === 'label' && tree[3].some(x => x[0] === 'input') ? 'label:' + treeKey(tree[3].find(x => x[0] === 'input')) : null;
+    function nodeKey(node) { return node.nodeType === 1 ? treeKey(encode(node)) : null; }
+    function patch(node, tree, svg = false) {
+      if (tree[0] === '#') { if (node?.nodeType === 3) { node.data = tree[1]; return node; } return document.createTextNode(tree[1]); }
+      const inSvg = svg || tree[0] === 'svg';
+      if (!node || node.nodeType !== 1 || node.localName !== tree[0]) node = inSvg ? document.createElementNS('http://www.w3.org/2000/svg', tree[0]) : document.createElement(tree[0]);
+      const attrs = tree[1];
+      for (const a of [...node.attributes]) if ((ATTR.test(a.name) || ['src', 'href', 'style'].includes(a.name)) && !(a.name in attrs)) node.removeAttribute(a.name);
+      for (const [name, value] of Object.entries(attrs)) {
+        if (name === 'style') { node.removeAttribute('style'); for (const [k, v] of Object.entries(value)) node.style.setProperty(k, v); }
+        else node.setAttribute(name, name === 'src' || name === 'href' ? urls[value] : value);
+      }
+      const old = [...node.childNodes], used = new Set(), next = [];
+      for (let i = 0; i < tree[3].length; i++) {
+        const child = tree[3][i], key = treeKey(child);
+        let match = key ? old.find(x => !used.has(x) && nodeKey(x) === key) : null;
+        if (!match && old[i] && !used.has(old[i]) && !nodeKey(old[i]) && ((child[0] === '#' && old[i].nodeType === 3) || old[i].localName === child[0])) match = old[i];
+        if (match) used.add(match);
+        next.push(patch(match, child, inSvg));
+      }
+      node.replaceChildren(...next);
+      for (const [key, value] of Object.entries(tree[2])) if (node.matches('input:not([type=file]),textarea,select')) node[key] = value;
+      return node;
+    }
+    function capture() { return Object.fromEntries(rootIds.map(id => { const tree = encode(document.getElementById(id)); if (!tree) throw Error('Missing supported activity root: ' + id); return [id, tree]; })); }
+    function restore(value) {
+      if (!value || Object.keys(value).sort().join('|') !== [...rootIds].sort().join('|')) throw Error('Saved view does not match');
+      for (const id of rootIds) { validate(value[id]); if (value[id][1]?.id !== id) throw Error('Invalid view root'); }
+      for (const id of rootIds) patch(document.getElementById(id), value[id]);
+    }
+    return {capture, restore, validate};
+  }
+
+  function mount(options) {
+    const document = global.document;
+    const codec = createCodec(document, options.roots || [], options.media || []);
+    const store = createStore(() => global.localStorage, options.id, options.compatibility);
+    let history = [], suspended = true, scheduled = false, lastSnapshot = '', health = 'ready';
+    const dialog = document.createElement('dialog'); dialog.className = 'ap-dialog'; dialog.setAttribute('aria-labelledby', 'ap-title');
+    dialog.innerHTML = '<h2 id="ap-title">Your saved work</h2><p>Work and checked attempts are saved automatically in this browser and device. Returning here restores your progress. This is not an account backup or cross-device sync. On a shared device, use Restart when finished.</p><p id="ap-status" role="status"></p><div class="ap-actions"><button type="button" id="ap-close">Close</button><button type="button" id="ap-load">Load latest saved work</button><button type="button" id="ap-export">Download a backup</button><button type="button" id="ap-import">Restore a backup</button><input type="file" id="ap-import-file" accept=".json,application/json" hidden><button type="button" id="ap-retry">Retry saving</button><button type="button" id="ap-restart">Restart activity</button></div><h3>Past attempts</h3><div id="ap-history"></div>';
+    document.body.append(dialog);
+    const status = dialog.querySelector('#ap-status'), list = dialog.querySelector('#ap-history');
+    const button = document.createElement('button'); button.type = 'button'; button.id = 'saved-work-toggle'; button.className = 'quiet ap-toggle';
+    const holder = document.querySelector('header .tools,.top .tools,#project-tools .tool-buttons,.toolbar') || document.querySelector('header,.intro');
+    (holder || document.body).append(button);
+    const live = document.createElement('span'); live.className = 'ap-sr'; live.setAttribute('role', 'status'); document.body.append(live);
+    const style = document.createElement('style');
+    style.textContent = '.ap-dialog{box-sizing:border-box;width:min(680px,calc(100% - 24px));max-height:85vh;overflow:auto;border:2px solid #0a6b66;border-radius:12px;padding:20px;color:#172d35;background:white;font:16px/1.5 system-ui}.ap-dialog::backdrop{background:#172d3570}.ap-dialog h2{margin-top:0}.ap-actions{display:flex;flex-wrap:wrap;gap:8px}.ap-dialog button{font:inherit;min-height:44px;padding:8px 12px;border:2px solid #0a6b66;border-radius:6px;background:white;color:#075d56;cursor:pointer}.ap-dialog button:focus-visible,.ap-dialog summary:focus-visible{outline:3px solid #172d35;outline-offset:3px}.ap-dialog details{border-top:1px solid #bdcdd1;padding:10px 0}.ap-dialog summary{cursor:pointer;font-weight:650}.ap-dialog dd{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px}.ap-dialog dt{font-weight:650}.ap-dialog p{overflow-wrap:anywhere}.ap-toggle{font-size:14px!important;min-height:44px!important}.ap-toggle.ap-warning{background:#fff0ce!important;color:#62430b!important}.ap-sr{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media print{.ap-dialog,.ap-toggle,.ap-sr{display:none!important}}';
+    document.head.append(style);
+    function message(code) {
+      const messages = {ready: 'Automatic saving is ready.', ok: 'Saved in this browser. Return here to resume.', restored: 'Your saved work and past attempts have been restored.', cleared: 'All saved work and attempts for this activity have been cleared. Downloaded files are unchanged.', unavailable: 'Saving is unavailable or storage is full. Your work is still on this page. Download a backup before leaving, then retry saving.', invalid: 'The saved copy is unreadable or belongs to a different edition. It has been kept unchanged. Download a backup before choosing Restart.', conflict: 'Another tab changed the saved work. Saving is paused to protect both copies. Download your current backup or load the latest saved work.', paused: 'Saving is paused. Download a backup or load the latest saved work.'};
+      health = code; const text = messages[code] || messages.paused;
+      status.textContent = text;
+      button.textContent = ['ok', 'restored'].includes(code) ? 'Saved work · ' + history.length : ['ready', 'cleared'].includes(code) ? 'Saved work' : 'Check saved work';
+      button.classList.toggle('ap-warning', ['unavailable', 'invalid', 'conflict', 'paused'].includes(code));
+      button.setAttribute('aria-label', 'Saved work and ' + history.length + ' past attempts. ' + text);
+      if (!['ready', 'ok', 'restored'].includes(code)) live.textContent = text;
+    }
+    function snapshot() { return {state: clone(options.getState()), view: codec.capture()}; }
+    function apply(value) {
+      suspended = true;
+      try {
+        if (!value || value.cleared) { history = []; options.reset(); }
+        else {
+          codec.restore(value.snapshot.view); options.setState(clone(value.snapshot.state));
+          history = clone(value.history); options.afterRestore?.();
+        }
+        lastSnapshot = JSON.stringify(snapshot());
+      } finally { suspended = false; }
+    }
+    function load() {
+      const loaded = store.load();
+      if (loaded.status !== 'ok') { message(loaded.status); return false; }
+      try { if (loaded.value) apply(loaded.value); message(loaded.value?.cleared ? 'cleared' : loaded.value ? 'restored' : 'ready'); return true; }
+      catch { store.pause(); suspended = false; message('invalid'); return false; }
+    }
+    function capture(force = false) {
+      if (suspended) return;
+      const current = snapshot(), text = JSON.stringify(current);
+      if (!force && text === lastSnapshot) return;
+      const saved = store.save(current, history);
+      if (saved.status === 'conflict' && (saved.value?.cleared || saved.generationChanged)) { const latest = store.load(); if (latest.status === 'ok') { apply(latest.value); message(latest.value?.cleared ? 'cleared' : 'restored'); return; } }
+      if (saved.status === 'ok') lastSnapshot = text;
+      message(saved.status);
+    }
+    function schedule() { if (!suspended && !scheduled) { scheduled = true; queueMicrotask(() => { scheduled = false; capture(); }); } }
+    function renderHistory() {
+      list.replaceChildren();
+      if (!history.length) { const p = document.createElement('p'); p.textContent = 'No checked attempts saved yet. Your unfinished work is saved as you go.'; list.append(p); }
+      history.forEach((attempt, index) => {
+        const details = document.createElement('details'), summary = document.createElement('summary'), when = document.createElement('p'), dl = document.createElement('dl');
+        summary.textContent = (index + 1) + '. ' + attempt.title; when.textContent = new Date(attempt.when).toLocaleString();
+        for (const answer of attempt.answers) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = answer.label; dd.textContent = answer.value; dl.append(dt, dd); }
+        details.append(summary, when, dl);
+        for (const text of attempt.feedback) { const p = document.createElement('p'); p.textContent = text; details.append(p); }
+        list.append(details);
+      });
+    }
+    function recordAttempt(action) {
+      const root = options.currentRoot?.() || document.querySelector('#interactive,main') || document.body;
+      const answers = [...root.querySelectorAll('input:not([type=file]):not([type=hidden]),textarea,select')].filter(e => !e.closest('[hidden]')).map(e => {
+        const label = (e.id && document.querySelector('label[for="' + global.CSS.escape(e.id) + '"]')?.textContent) || e.closest('label')?.textContent || e.closest('fieldset')?.querySelector('legend')?.textContent || e.name || e.id || 'Response';
+        return {label: label.trim(), value: e.matches('input[type=checkbox],input[type=radio]') ? (e.checked ? 'Selected: ' : 'Not selected: ') + e.value : e.tagName === 'SELECT' ? e.selectedOptions[0]?.textContent || e.value : e.value};
+      });
+      const feedback = [...root.querySelectorAll('.fb,.feedback,.field-feedback,[id$="-feedback"],[id^="feedback-"],#completion-status')].filter(e => !e.closest('[hidden]')).map(e => e.textContent.trim()).filter(Boolean);
+      history.push({when: new Date().toISOString(), title: (root.querySelector('h2,h3')?.textContent.trim() || options.title || document.title) + ' · ' + action, answers, feedback});
+      capture(true);
+    }
+    function restart(confirm = true) {
+      if (confirm && !global.confirm('Restart this activity? This permanently clears all saved answers, writing, progress and past attempts for this activity in this browser. Downloaded files are unchanged.')) return false;
+      const result = store.erase(options.legacyKeys || []);
+      if (result.status !== 'ok') { message(result.status); return false; }
+      apply(result.value); message('cleared'); renderHistory();
+      if (dialog.open) dialog.close();
+      (document.querySelector('#h-top,h1') || button).focus?.();
+      return true;
+    }
+    function backup() {
+      const data = JSON.stringify({schema: SCHEMA, id: options.id, compatibility: options.compatibility, epoch: 'backup', revision: 0, snapshot: snapshot(), history}, null, 2);
+      const a = document.createElement('a'), url = global.URL.createObjectURL(new Blob([data], {type: 'application/json'}));
+      a.href = url; a.download = options.id + '-saved-work.json'; a.click(); setTimeout(() => global.URL.revokeObjectURL(url), 1000);
+    }
+    button.addEventListener('click', () => { renderHistory(); dialog.showModal(); });
+    dialog.querySelector('#ap-close').addEventListener('click', () => { dialog.close(); button.focus(); });
+    dialog.querySelector('#ap-load').addEventListener('click', () => { load(); renderHistory(); });
+    dialog.querySelector('#ap-export').addEventListener('click', backup);
+    dialog.querySelector('#ap-import').addEventListener('click', () => dialog.querySelector('#ap-import-file').click());
+    dialog.querySelector('#ap-import-file').addEventListener('change', async event => {
+      const file = event.target.files[0]; event.target.value = ''; if (!file) return;
+      try {
+        if (file.size > LIMIT) throw Error('Backup is too large');
+        const value = parse(await file.text(), options.id, options.compatibility);
+        if (!value || value.cleared) throw Error('Backup has no work');
+        for (const tree of Object.values(value.snapshot.view)) codec.validate(tree);
+        if (!global.confirm('Replace your current work and attempt history with this backup? Download your current backup first if you want to keep both.')) return;
+        const loaded = store.load(); if (loaded.status !== 'ok') { message(loaded.status); return; }
+        apply(value); capture(true); renderHistory();
+      } catch { status.textContent = 'That backup could not be restored. Current work and the saved copy are kept.'; }
+    });
+    dialog.querySelector('#ap-retry').addEventListener('click', () => capture(true));
+    dialog.querySelector('#ap-restart').addEventListener('click', () => restart());
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target || target.closest('.ap-dialog') || target === button) return;
+      if (target.type === 'submit' && target.form) return;
+      if ((options.restartIds || ['restart']).includes(target.id)) { event.preventDefault(); event.stopImmediatePropagation(); restart(!(options.confirmedRestartIds || ['erase-confirm']).includes(target.id)); }
+    }, true);
+    document.addEventListener('click', event => {
+      const target = event.target.closest('button');
+      if (!target || target.closest('.ap-dialog') || target === button) return;
+      if (target.type === 'submit' && target.form) return;
+      if (/^(check|complete)-|-(check)$/.test(target.id) || Object.keys(target.dataset).some(k => /^(check|show|reveal|complete)/i.test(k)) || /^(check|compare my|i have reviewed|complete this)/i.test(target.textContent.trim())) recordAttempt(target.textContent.trim());
+      else schedule();
+    });
+    document.addEventListener('submit', event => { if (!event.target.closest('.ap-dialog')) recordAttempt('Check answer'); });
+    document.addEventListener('input', schedule); document.addEventListener('change', schedule);
+    document.addEventListener('toggle', schedule, true);
+    const observer = new global.MutationObserver(schedule);
+    for (const id of options.roots || []) observer.observe(document.getElementById(id), {subtree: true, childList: true, characterData: true, attributes: true});
+    global.addEventListener('storage', event => {
+      if (event.key !== store.key && event.key !== null) return;
+      let value = null; try { value = parse(global.localStorage.getItem(store.key), options.id, options.compatibility); } catch {}
+      if (value && (value.cleared || value.epoch !== store.epoch)) { const latest = store.load(); if (latest.status === 'ok') { apply(latest.value); message(latest.value?.cleared ? 'cleared' : 'restored'); } }
+      else message('conflict');
+    });
+    suspended = false;
+    load();
+    // A migrated legacy capstone has already restored itself; save it in the shared format.
+    if (options.legacyKeys?.length && health === 'ready') { history = clone(options.initialHistory?.() || []); capture(true); }
+    const controller = {capture, restart, load, backup, recordAttempt, get history() { return clone(history); }, get health() { return health; }, get key() { return store.key; }};
+    global.ActivityProgressController = controller;
+    return controller;
+  }
+  const api = {createStore, parse, validateData, createCodec, mount};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.ActivityProgress = api;
+})(typeof window !== 'undefined' ? window : globalThis);</script>
+<script>
+const $=id=>document.getElementById(id);
+const steps=[
+['Opportunity','Prepare a handover','You have five minutes to brief a colleague. Write what they need to continue the opportunity. Keep estimates and decisions distinct.',[
+['contact','Account, contact, role and region',2],['dates','Lead source, routing date and latest interaction',2],['stage','Stage and estimated value',2],['need','What does Mira need and why does it matter?',3],['owner','Next action, owner and timing',3]]],
+['Evidence','Check the suggested email','Read the unchecked draft in note 5. For each issue, name the source, state its limits and write the correction. Identify the person who can resolve the gap.',[
+['price','Cost and terms · What does the calculation actually establish?',4],['recovery','Recovery · What did the specialist measure?',4],['approval','Authority · What has Mira agreed to and who can approve release?',4]]],
+['Message','Write to Mira','Give Mira a reason to attend. Aim for 150 to 200 words and include two or three questions that could change the pilot. Use your own voice.',[
+['subject','Subject line',1],['email','Email body, including greeting and sign-off',11],['agenda','Agenda · allocate all 45 minutes and agree a next action',4]]],
+['Review','Make your judgement visible','Check the record against the email. Look for an unsupported promise, a missing condition and a next step without an owner. Save a first attempt before comparing it with the worked example.',[
+['choice','Which decision was hardest and what evidence shaped it?',4],['change','After self-review · What wording did you change, and why?',4]]],
+['My pack','My project pack','',[]]];
+const fields=steps.flatMap(s=>s[3]),key='jinCloud.c4.week6.v1',schema='jin-cloud-1';let values={},current=0,stored=false;
+function valid(obj){return obj&&obj.schema===schema&&obj.values&&typeof obj.values==='object'&&!Array.isArray(obj.values)&&Object.keys(obj.values).every(k=>fields.some(f=>f[0]===k)&&typeof obj.values[k]==='string'&&obj.values[k].length<=12000)&&Number.isInteger(obj.page)&&obj.page>=0&&obj.page<steps.length}
+function state(){return JSON.stringify({schema,values,page:current})}
+function save(){progress.capture()}
+
+function add(root,tag,text,cl){const el=document.createElement(tag);el.textContent=text;if(cl)el.className=cl;root.append(el);return el}
+function update(){let n=fields.filter(([k])=>values[k]?.trim()).length;$('count').textContent=n+' of '+fields.length+' entries · self-review';$('prog').style.width=100*n/fields.length+'%';if($('words'))$('words').textContent=((values.email||'').trim().match(/\S+/g)||[]).length+' words'}
+function report(){const r=$('report');r.replaceChildren();add(r,'h2','Jin Cloud Solutions · Discovery meeting');add(r,'p','Fictional sales project · 20 May 2025');for(let s of steps.slice(0,4)){add(r,'h3',s[1],'paper');for(let [k,label] of s[3]){add(r,'strong',label);add(r,'p',values[k]?.trim()||'Still to complete')}}}
+function show(idx,move=true){current=idx;let s=steps[idx];let ed=$('editor');ed.replaceChildren();$('tabs').replaceChildren();steps.forEach((v,i)=>{let b=add($('tabs'),'button',(i+1)+' · '+v[0]);if(i===idx)b.setAttribute('aria-current','step');b.onclick=()=>go(i)});
+ed.hidden=idx===4;$('report').hidden=idx!==4;
+if(idx===4){report()}else{
+add(ed,'h2',s[1]);add(ed,'p',s[2],idx===1?'info':'hint');
+for(let [k,label,n] of s[3]){let l=add(ed,'label',label);l.htmlFor=k;let el=add(ed,n===1?'input':'textarea','');if(n===1)el.type='text';else el.rows=n;el.id=k;el.maxLength=12000;el.value=values[k]||'';el.oninput=()=>{values[k]=el.value;update();save()};if(k==='email'){let wc=add(ed,'small','');wc.id='words';el.setAttribute('aria-describedby','words')}}
+}
+$('next').textContent=idx===4?'Download my work':idx===3?'View my pack':'Continue';$('prev').disabled=idx===0;update();if(move){let h=document.querySelector('section h2');h.tabIndex=-1;h.focus({preventScroll:true});$('tabs').scrollIntoView()}}
+function go(n){$('notice').textContent='';show(n);save()}
+function download(name,raw,type){const url=URL.createObjectURL(new Blob([raw],{type}));let a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function textCopy(){report();download('Jin-Cloud-project.txt',Array.from($('report').children).map(el=>el.textContent).join('\n\n'),'text/plain;charset=utf-8')}
+$('download').onclick=textCopy;$('backup').onclick=()=>download('Jin-Cloud-editable.json',state(),'application/json');
+$('print').onclick=()=>{report();window.print()};window.onbeforeprint=report;
+$('next').onclick=()=>current===4?textCopy():go(current+1);$('prev').onclick=()=>go(Math.max(0,current-1));
+$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';try{if(f.size>1000000)throw Error();let a=JSON.parse(await f.text());if(!valid(a))throw Error();if(Object.keys(values).length&&!confirm('Replace your current entries with this copy?'))return;values=a.values;go(a.page);$('notice').textContent='Editable copy loaded.'}catch(err){$('notice').textContent='That file is not a Jin Cloud editable copy. Your entries are unchanged.'}$('notice').scrollIntoView()};
+
+show(current,false);
+const progress=ActivityProgress.mount({id:'c4-jin-cloud-project',compatibility:schema,roots:[],restartIds:['clear'],
+getState:()=>JSON.parse(state()),
+setState:a=>{if(!valid(a))throw Error('Invalid project');values=a.values;show(a.page,false)},
+reset:()=>{values={};show(0,false);$('notice').textContent='The project has been cleared.'}});
+const syncStatus=()=>{$('save').textContent=$('ap-status').textContent};
+new MutationObserver(syncStatus).observe($('ap-status'),{childList:true});syncStatus();
+$('plain').onclick=()=>download('Jin-Cloud-exercise.txt',"JIN CLOUD SOLUTIONS\nDiscovery meeting · 20 May 2025\n\nPlain text exercise\n\nUse this document offline if you prefer. Save a copy, enter your responses below each question and keep a first attempt before comparing it with the worked example. All details are fictional. No live AI account or external submission is required.\n\nCase file\n\nOpen any note while you write. All names, prices and results belong to this fictional exercise.\n\n1   Customer enquiry · 12 May\n\nMira Tan · Head of Infrastructure\nJin Cloud Solutions · North America\nInbound website enquiry routed on 12 May 2025\n\nOur team supports about 600 employees. Our on-site backup and archive systems are full. Maintenance is getting expensive and our restores take too long.\n\nWe’re considering a phased migration over six to twelve months, starting with one business unit. Leadership wants to know how we’ll address resilience, security and compliance. Can you help us plan a pilot?\n\n2   Qualification call · 19 May\n\nInternal call note · 19 May 2025\n\nMira and I discussed an initial pilot opportunity of approximately USD 120,000. We agreed on a 45-minute discovery meeting next week. Mira will help identify the business unit. We still need to establish who can approve the budget and who can sign off the recovery test.\n\nOur account team considers this qualified, with the first meeting agreed. No formal proposal has gone out. Our account lead reviews customer email before release.\n\n3   Commercial estimate · 20 May\n\nCommercial lead · for planning only\n\nIllustrative monthly base charge of USD 10,000 for 12 months. Additional restore traffic is billed separately. We have no usage forecast yet.\n\nConfirm the pilot scope and expected traffic with me before I prepare a formal quote. We do not have a signed order.\n\n4   Specialist’s report · 20 May\n\nRecovery specialist · lab observation\n\nA sample data set was restored in 90 minutes. We did not open the application, test user access or check a working transaction. The sample was smaller than the proposed production workload.\n\nJin Cloud has yet to confirm a target or identify the person who will check that the application works. We can design the pilot test once we understand the workload and the business requirement.\n\n5   Suggested email · unchecked\n\nAI-assisted draft for your review\n\nHi Mira,\n\nThanks for agreeing to our meeting. Your pilot is approved at a fixed price of USD 120,000 for the year, including all restore traffic. Our tests guarantee your team will be back at work within 90 minutes. I’ll ask delivery to start the migration on Monday.\n\nBest wishes,\nAlex\n\nPREPARE A HANDOVER\n\nYou have five minutes to brief a colleague. Write what they need to continue the opportunity. Keep estimates and decisions distinct.\n\nAccount, contact, role and region\n\nYour response\n\n\n\nLead source, routing date and latest interaction\n\nYour response\n\n\n\nStage and estimated value\n\nYour response\n\n\n\nWhat does Mira need and why does it matter?\n\nYour response\n\n\n\nNext action, owner and timing\n\nYour response\n\n\n\nCHECK THE SUGGESTED EMAIL\n\nRead the unchecked draft in note 5. For each issue, name the source, state its limits and write the correction. Identify the person who can resolve the gap.\n\nCost and terms · What does the calculation actually establish?\n\nYour response\n\n\n\nRecovery · What did the specialist measure?\n\nYour response\n\n\n\nAuthority · What has Mira agreed to and who can approve release?\n\nYour response\n\n\n\nWRITE TO MIRA\n\nGive Mira a reason to attend. Aim for 150 to 200 words and include two or three questions that could change the pilot. Use your own voice.\n\nSubject line\n\nYour response\n\n\n\nEmail body, including greeting and sign-off\n\nYour response\n\n\n\nAgenda · allocate all 45 minutes and agree a next action\n\nYour response\n\n\n\nMAKE YOUR JUDGEMENT VISIBLE\n\nCheck the record against the email. Look for an unsupported promise, a missing condition and a next step without an owner. Save a first attempt before comparing it with the worked example.\n\nWhich decision was hardest and what evidence shaped it?\n\nYour response\n\n\n\nAfter self-review · What wording did you change, and why?\n\nYour response\n\n",'text/plain;charset=utf-8');
+</script></html>
